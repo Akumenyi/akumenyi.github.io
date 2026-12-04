@@ -1,0 +1,17 @@
+<!--
+  The old CV URL is this directory's name. GitHub Pages serves a file
+  named .pdf as application/pdf, so an HTML stub at that filename never
+  runs. jekyll-redirect-from is not enabled and writes that same .pdf
+  path. A directory makes /old.pdf redirect to /old.pdf/, and this
+  index.html is served as text/html. sitemap: false on the page.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Redirecting to the current CV</title>
+<link rel="canonical" href="{{ site.profile.cv | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ site.profile.cv | relative_url }}">
+<meta name="robots" content="noindex">
+<script>location.replace({{ site.profile.cv | relative_url | jsonify }});</script>
+<p><a href="{{ site.profile.cv | relative_url }}">Current curriculum vitae</a></p>
+</html>
