@@ -46,9 +46,20 @@ layout: default
 {% include news.html %}
 
 {%- if content and content != "" -%}
+{%- comment -%}
+  The pull quote repeats the opening sentence of index.md and nothing else.
+  It is aria-hidden because that sentence still leads the bio.
+{%- endcomment -%}
+{%- assign about_stripes = site.data.warming_stripes.countries | where: "slug", "ghana" | first -%}
 <section class="section section-about" id="about">
-  <div class="wrap">
+  <div class="wrap about-layout">
     <div class="prose prose-about">{{ content }}</div>
+    <aside class="about-pull" aria-hidden="true">
+      <p class="about-quote">My job is to make sure the evidence those countries bring to the table is <span class="about-quote-accent">as strong</span> as the evidence used against them.</p>
+      {%- if about_stripes -%}
+      <span class="about-quote-rule" style="background-image: url('{{ about_stripes.svg | relative_url }}')"></span>
+      {%- endif -%}
+    </aside>
   </div>
 </section>
 {%- endif -%}
