@@ -1,0 +1,35 @@
+# Homepage "Recent news". Every date below is a full calendar date already
+# written in this repo. The include shows the five newest. Blog posts stay
+# on the blog, so this list is talks, media and papers only.
+#
+# Sources, all in media.md:
+#   2026-12-03  line 32, SRM360, December 3, 2026
+#   2026-02-16  line 33, The Jolt, February 16, 2026
+#   2026-01-28  line 34, WePlanet, January 28, 2026
+#   2025-11-05  line 35, Graphic Online, November 5, 2025
+#   2025-10-23  line 36, Independent Newspaper Nigeria, October 23, 2025
+
+- date: "2026-12-03"
+  text: >-
+    Panellist on SRM360's live discussion "El Niño, Climate Change, and Solar Geoengineering" (with Jessica Wan and Theo Cox)
+  url: "https://srm360.org/video/el-nino-climate-change-and-solar-geoengineering-2026/"
+
+- date: "2026-02-16"
+  text: >-
+    The Jolt "A new guiding light for the energy transition" (host Sam Morgan), FORESIGHT Climate & Energy
+  url: "https://foresightmedia.com/story/sjnnlRjS-aBr411Ym-f88aa"
+
+- date: "2026-01-28"
+  text: >-
+    Bad Idea #37 "1.5 degrees" with Kwesi Quagraine and Erle Ellis, WePlanet
+  url: "https://www.youtube.com/watch?v=ogrYGPMQmJ8"
+
+- date: "2025-11-05"
+  text: >-
+    "Dr. Kwesi Quagraine warns: ‘Africa must be at the table in climate engineering decisions’", Graphic Online
+  url: "https://www.graphic.com.gh/news/general-news/dr-kwesi-quagraine-warns-africa-must-be-at-the-table-in-climate-engineering-decisions.html"
+
+- date: "2025-10-23"
+  text: >-
+    Ghanaian Climate Scientist Dr. Quagraine, Leading Africa’s voice In Climate Intervention Research, Independent Newspaper Nigeria
+  url: "https://independent.ng/ghanaian-climate-scientist-dr-quagraine-leading-africas-voice-in-climate-intervention-research/"

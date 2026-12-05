@@ -1,0 +1,38 @@
+{%- comment -%}
+  Newest five entries from _data/news.yml. Dates are sorted here so the
+  YAML order does not matter. External links follow the site convention
+  (target="_blank" rel="noopener"); on-site paths stay in the same tab.
+{%- endcomment -%}
+{%- assign news = site.data.news | sort: "date" | reverse -%}
+{%- assign months = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- if news and news.size > 0 -%}
+<section class="section section-news" id="news" aria-labelledby="news-heading">
+  <div class="wrap">
+    <h2 id="news-heading" class="eyebrow">Recent news</h2>
+    <ul class="news-list">
+      {%- for item in news limit: 5 -%}
+      {%- assign parts = item.date | split: "-" -%}
+      {%- assign day = parts[2] | plus: 0 -%}
+      {%- assign month_i = parts[1] | minus: 1 -%}
+      {%- capture news_html -%}{{ item.text | markdownify | strip }}{%- endcapture -%}
+      {%- assign news_html = news_html | remove: "<p>" | remove: "</p>" | strip -%}
+      <li class="news-item">
+        <time class="news-date" datetime="{{ item.date }}">{{ day }} {{ months[month_i] }} {{ parts[0] }}</time>
+        <p class="news-text">
+          {%- if item.url -%}
+            {%- if item.url contains "://" -%}
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ news_html }}</a>
+            {%- else -%}
+            <a href="{{ item.url | relative_url }}">{{ news_html }}</a>
+            {%- endif -%}
+          {%- else -%}
+            {{ news_html }}
+          {%- endif -%}
+        </p>
+      </li>
+      {%- endfor -%}
+    </ul>
+    <p class="news-more"><a class="card-link" href="{{ '/media/' | relative_url }}">More on the Media page {% include icon.html name="arrow" %}</a></p>
+  </div>
+</section>
+{%- endif -%}
