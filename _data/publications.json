@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-05T03:02:18+00:00",
+  "generated_at": "2026-12-05T14:30:32+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 44,
     "under_review": 0,
     "first_author": 15,
-    "citations": 732,
+    "citations": 733,
     "h_index": 12,
-    "i10_index": 14,
+    "i10_index": 15,
     "since_year": 2013,
     "citation_source": "OpenAlex"
   },
@@ -1135,7 +1135,7 @@
       "manual": true,
       "url": "https://doi.org/10.1029/2024jd041070",
       "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2024JD041070",
-      "citations": 9,
+      "citations": 10,
       "openalex_id": "W4402031885",
       "first_author": false,
       "author_positions": [
