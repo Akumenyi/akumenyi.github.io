@@ -294,6 +294,7 @@ def main() -> int:
     SVG_DIR.mkdir(parents=True, exist_ok=True)
 
     countries, failures = [], []
+    built_from_berkeley = False
     for entry in members:
         slug = entry["slug"]
         # Ghana is a different product (ERA5 country means, including a partial
@@ -332,6 +333,7 @@ def main() -> int:
             continue
 
         built = build_stripes(series, entry.get("start_year", DEFAULT_START_YEAR))
+        built_from_berkeley = True
         (SVG_DIR / f"{slug}.svg").write_text(render_svg(entry["name"], built), encoding="utf-8")
         countries.append({
             "slug": slug,
@@ -363,14 +365,21 @@ def main() -> int:
         merged.extend(rebuilt.values())
         countries = merged
 
-    payload = {
-        "generated_at": now_iso(),
-        "source": SOURCE_NAME,
-        "source_url": SOURCE_URL,
-        "method": "Annual means re-centred on 1971-2000; colour scale spans ±2.6σ of 1901-2000.",
-        "failures": failures,
-        "countries": countries,
-    }
+    # Every series on the site is ERA5. Rebuilding none of them from Berkeley
+    # must not rewrite the file-level source back to Berkeley Earth.
+    if built_from_berkeley:
+        payload = {
+            "generated_at": now_iso(),
+            "source": SOURCE_NAME,
+            "source_url": SOURCE_URL,
+            "method": "Annual means re-centred on 1971-2000; colour scale spans ±2.6σ of 1901-2000.",
+            "failures": failures,
+            "countries": countries,
+        }
+    else:
+        payload = dict(previous)
+        payload["generated_at"] = now_iso()
+        payload["countries"] = countries
     write_json_if_changed(OUTPUT_PATH, payload)
     log(f"done: {len(countries)} rendered, {len(failures)} failed")
     return 0

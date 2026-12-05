@@ -148,23 +148,20 @@ why they are off by default.
 
 ## 4. Warming stripes
 
-Every page header carries a faint warming-stripes backdrop and a saturated stripe rule
-along its bottom edge, and the home page shows a grid of member-state stripes. All of it
-is real data — annual temperature anomalies from **Berkeley Earth**, the same source behind
-Ed Hawkins' [#ShowYourStripes](https://showyourstripes.info/).
+Every page header carries a warming-stripes backdrop and a saturated stripe rule
+along its bottom edge, and the home page shows a grid of member-state stripes. All of
+them are ERA5 2 m temperature from Our World in Data. The dataset, the access date,
+and the World-versus-land choice are in `README.md`.
 
 ### Changing which countries appear
 
-Edit `_data/cvf_members.yml`. Each entry needs a `slug` (Berkeley Earth's own country
-slug, lowercase and hyphenated) and a `name`; `feature: true` puts it in the home-page grid.
-The next workflow run fetches it and writes `assets/img/stripes/<slug>.svg`.
+Edit `_data/cvf_members.yml`. Each entry needs a `slug`, a `name`, and the OWID
+`owid` entity name. `feature: true` puts it in the home-page grid. `generator:
+era5-owid` is what the daily job rebuilds. A series with a gap is left on its
+previous file and listed under `failures` in `_data/warming_stripes.json`.
 
 **Please check the membership list.** It was seeded from widely reported CVF membership and
 has not been verified against the Forum's roster.
-
-Not every country has a Berkeley record — the Maldives does not, for instance, because there
-is too little land area to average. A country that cannot be fetched is simply left out; it
-is never drawn from invented numbers.
 
 ### Changing which country a page uses
 
@@ -173,13 +170,14 @@ Set `stripes: ghana` in a page's front matter. Unknown or not-yet-rendered slugs
 
 | Page | Country |
 |---|---|
-| Home | Ghana |
+| Home, media, “The view from the front line” | Ghana |
 | Research | Bangladesh |
 | Publications | Philippines |
-| Blog | Kenya |
+| Blog index | Kenya |
 | Projects | Malawi |
 | Updates | Fiji |
-| Footer rule, 404 | Global land |
+| “Living in overshoot” | Vanuatu |
+| Footer rule, 404, “Four years above the line” | World |
 
 ### The organisation logos
 
@@ -205,41 +203,21 @@ rule along the bottom edge stays.
 
 ### Method
 
-Annual value = the mean of that year's twelve monthly anomalies, so a partial current year is
-dropped rather than biased. Anomalies are re-centred on 1971–2000, and the colour scale spans
-±2.6 standard deviations of the 1901–2000 values, mapped onto ColorBrewer RdBu reversed —
-the #ShowYourStripes convention. Records start in 1850 or when the country's record begins.
-
-The script reads the region name out of each Berkeley file and refuses to render a country
-whose file reports a different region, so a renamed slug cannot silently mislabel a chart.
-
-### Ghana
-
-Ghana is not fetched with the others. Berkeley Earth's public country file stops in
-December 2020, so `scripts/update_ghana_stripes.py` rebuilds it from a single ERA5
-country-mean series (Copernicus, via Our World in Data), including a partial final
-year when the file has not reached December. The dataset, the access date, the
-1971–2000 baseline and the last month included are recorded in `README.md`. The
-daily workflow runs that script after the Berkeley refresh, and the Berkeley script
-leaves `assets/img/stripes/ghana.svg` alone.
-
-### Why the other countries stop at 2020, and how to move them on
-
-Berkeley Earth froze its public per-country text files at December 2020. The global card
-reaches 2024 because it is pulled from a different, still-maintained file. Current country
-data lives on Berkeley Earth's Synthesis platform, which needs a free login, so the daily
-workflow cannot fetch it unattended.
-
-To bring a country up to date, export its monthly series from Berkeley Earth and save it in
-`_berkeley/` as `<slug>.txt` or `<slug>.csv`. A local file always wins over the remote
-archive, the run logs `using the local export`, and that country is marked `"local": true` in
-`_data/warming_stripes.json`. Delete the file to fall back to the archive again. The accepted
-CSV shapes are `year,month,anomaly` and `year,anomaly`; `_berkeley/README.md` has the detail.
+Each month's anomaly is the ERA5 mean minus the 1971–2000 mean of that calendar
+month. A full year is the mean of its twelve monthly anomalies. 2026 does not
+reach December, so its stripe is the mean of January through the last month in
+the file, and the captions say so. Colour is ColorBrewer RdBu across ±2.6
+standard deviations of that series' 1940–2000 annual anomalies. The °C figure
+on each card is 2016–2025 minus 1940–1969.
 
 ```bash
-python scripts/warming_stripes.py              # all countries
-python scripts/warming_stripes.py --only ghana # one
+python scripts/update_ghana_stripes.py
 ```
+
+`scripts/warming_stripes.py` still knows how to draw a Berkeley Earth series, and
+it leaves every `era5-owid` entry alone. It does not rewrite the file-level
+source when it built nothing. `_berkeley/` is only used if a country is taken
+off `generator: era5-owid` and pointed back at that archive.
 
 ## 5. Running the site locally
 

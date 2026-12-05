@@ -1,14 +1,15 @@
 # Hand-supplied Berkeley Earth series
 
-Anything dropped here is used **instead of** the remote archive, per country.
+The stripes on the site are ERA5, drawn by `scripts/update_ghana_stripes.py`.
+This folder is used only if a country in `_data/cvf_members.yml` is taken off
+`generator: era5-owid`. A file here then replaces the Berkeley archive for that
+slug.
 
 ## Why this exists
 
-Berkeley Earth froze its public per-country text files at December 2020. Every
-country on the site therefore stops at 2020, while the global card reaches 2024
-because it is pulled from a different, still-maintained file. Current country
-data lives on Berkeley Earth's Synthesis platform, which needs a free login and
-so cannot be fetched unattended by the daily workflow.
+Berkeley Earth froze its public per-country text files at December 2020. Current
+country data on that product lives on Berkeley Earth's Synthesis platform, which
+needs a free login and so cannot be fetched unattended.
 
 ## How to update a country
 
