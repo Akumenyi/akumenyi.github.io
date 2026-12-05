@@ -1,6 +1,5 @@
 {%- assign data = site.data.warming_stripes -%}
 {%- assign featured = data.countries | where: "feature", true -%}
-{%- assign ghana = data.countries | where: "slug", "ghana" | first -%}
 {%- if featured.size > 0 -%}
 <div class="stripes-grid">
   {%- for country in featured -%}
@@ -23,11 +22,12 @@
 </div>
 <p class="stripes-note">
   Each bar is one year's mean temperature, blue for cooler than the 1971–2000 average and red for warmer.
-  {%- if ghana.span_label %}
-  Ghana is <a href="{{ ghana.source_url }}" target="_blank" rel="noopener">{{ ghana.source }}</a>, {{ ghana.span_label }}{% if ghana.partial_label %}; {{ ghana.last_year }} is {{ ghana.partial_label }} only{% endif %}.
+  Data: <a href="{{ data.source_url }}" target="_blank" rel="noopener">{{ data.source }}</a>{% if data.span_label %}, {{ data.span_label }}{% endif %}{% if data.partial_label %}; {{ data.partial_year }} is {{ data.partial_label }} only{% endif %}.
+  World is the mean over land and ocean. Each country is the land mean inside its borders.
+  The warming figure is 2016–2025 minus 1940–1969.
+  {%- if data.failures.size > 0 %}
+  Left on the previous file: {{ data.failures | join: "; " }}.
   {%- endif %}
-  The other countries are <a href="{{ data.source_url }}" target="_blank" rel="noopener">{{ data.source }}</a>.
-  The warming figure compares the most recent ten complete years with the first thirty years of each record.
   After <a href="https://showyourstripes.info/" target="_blank" rel="noopener">#ShowYourStripes</a> by Ed Hawkins.
 </p>
 {%- endif -%}

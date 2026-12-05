@@ -1,77 +1,104 @@
 # ---------------------------------------------------------------------------
 # Countries whose warming stripes are rendered on the site.
 #
-# `scripts/warming_stripes.py` turns each entry into an SVG under
-# assets/img/stripes/ using real annual temperature anomalies from Berkeley
-# Earth -- the same source #ShowYourStripes uses. Nothing is drawn from
-# invented data: if a country cannot be fetched, it simply does not appear.
+# `scripts/update_ghana_stripes.py` draws every `generator: era5-owid` entry
+# from ECMWF ERA5 monthly 2 m temperature, as published by Our World in Data
+# (variable temperature_2m). One product for every month. A series with a gap,
+# or that does not reach the latest month in the file, is left on its previous
+# file and named in the log. Nothing is interpolated.
 #
 #   slug      file name and the id pages refer to in front matter
 #   name      label shown on the site
 #   region    grouping label on the home page
-#   berkeley  Berkeley Earth's country slug, if it differs from `slug`
-#   url       full override, for a country whose file lives somewhere else
+#   owid      entity name in the OWID chart, if it differs from `name`
+#   domain    what the average covers (shown in the data notes)
 #   feature   include in the home-page grid
 #
 # PLEASE CHECK THE MEMBERSHIP LIST. It was seeded from widely reported CVF
-# membership and has not been verified against the Forum's own roster. Adding
-# or removing a country here is all that is needed -- the site follows.
+# membership and has not been verified against the Forum's own roster.
 # ---------------------------------------------------------------------------
 
+# OWID's "World" entity for this indicator is the mean over land and ocean.
+# The chart has no separate global-land series, so the card is labelled World.
 - slug: global
-  name: "Global land"
+  name: "World"
   region: "Global"
-  url: "https://berkeley-earth-temperature.s3.us-west-1.amazonaws.com/Global/Complete_TAVG_complete.txt"
+  owid: "World"
+  domain: "Land and ocean"
   feature: true
+  generator: era5-owid
 
-# Ghana is not read from the Berkeley archive (that file stops in December
-# 2020). scripts/update_ghana_stripes.py draws it from ERA5 country means.
-# `generator` tells warming_stripes.py to leave the SVG and this entry alone.
 - slug: ghana
   name: "Ghana"
   region: "West Africa"
+  owid: "Ghana"
+  domain: "Land inside the national border"
   feature: true
   generator: era5-owid
 
 - slug: kenya
   name: "Kenya"
   region: "East Africa"
+  owid: "Kenya"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
 - slug: mozambique
   name: "Mozambique"
   region: "Southern Africa"
+  owid: "Mozambique"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
 - slug: bangladesh
   name: "Bangladesh"
   region: "South Asia"
+  owid: "Bangladesh"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
 - slug: philippines
   name: "Philippines"
   region: "Southeast Asia"
+  owid: "Philippines"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
-# Berkeley Earth has no separate Maldives land record — too little land area
-# and too few stations — so Fiji stands in for the small island states here.
+# Fiji stands in for the small island states. The series is kept only when
+# OWID has every month from 1940 through the latest month in the file.
 - slug: fiji
   name: "Fiji"
   region: "Small island states"
+  owid: "Fiji"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
 - slug: costa-rica
   name: "Costa Rica"
   region: "Latin America"
+  owid: "Costa Rica"
+  domain: "Land inside the national border"
   feature: true
+  generator: era5-owid
 
 # Not on the home grid. Projects and one blog post still use these backdrops.
 - slug: malawi
   name: "Malawi"
   region: "Southern Africa"
+  owid: "Malawi"
+  domain: "Land inside the national border"
   feature: false
+  generator: era5-owid
 
 - slug: vanuatu
   name: "Vanuatu"
   region: "Pacific"
+  owid: "Vanuatu"
+  domain: "Land inside the national border"
   feature: false
+  generator: era5-owid

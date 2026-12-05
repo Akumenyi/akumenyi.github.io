@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Rebuild the Ghana warming stripes from one ERA5 country-mean series.
+"""Rebuild every warming-stripe series from one ERA5 product.
 
-Berkeley Earth's public per-country files stop at December 2020. Extending
-them with a second dataset would mix products, so Ghana is drawn entirely
-from ECMWF ERA5 monthly averaged 2 m temperature, as a latitude-weighted
-country mean published by Our World in Data.
+The series are the `generator: era5-owid` entries in `_data/cvf_members.yml`.
+Each month is ECMWF ERA5 monthly averaged 2 m temperature, as published by
+Our World in Data (variable `temperature_2m`): a latitude-weighted mean.
+Countries are land inside the national border. OWID's World entity is the
+mean over land and ocean; this chart has no separate global-land series, so
+that card is labelled World rather than Global land.
 
-Nothing is invented. A missing month is a hard stop: the series ends at the
-last month the file actually contains, and a year that does not reach
-December is the mean of the months that are present, flagged as partial.
+Nothing is invented. A series is used only when it has every month from
+January 1940 through the latest finished month that the file actually
+contains, with no gaps and no duplicates. A year that does not reach
+December is the mean of the months that are present and is marked partial.
+A series that fails those checks is left on its previous file and named in
+`failures`.
 
-The palette and the baseline match the other stripes on the site. Each
-month's anomaly is the country-mean temperature minus the 1971-2000 mean of
-that calendar month. A complete year is the mean of its twelve monthly
-anomalies. Colour is ColorBrewer RdBu across ±2.6 standard deviations of the
-annual anomalies in 1901-2000. ERA5 starts in 1940, so that window is the
-years the series actually has, 1940-2000.
+Anomalies are the monthly temperature minus the 1971-2000 mean of that
+calendar month. A complete year is the mean of its twelve monthly anomalies.
+Colour is ColorBrewer RdBu across ±2.6 standard deviations of that series'
+1940-2000 annual anomalies. The warming figure is the 2016-2025 mean minus
+the 1940-1969 mean, so a partial final year is not in it.
 
 Usage:
     python scripts/update_ghana_stripes.py
@@ -30,6 +34,8 @@ import statistics
 import sys
 from datetime import date
 from pathlib import Path
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -48,16 +54,20 @@ CHART_URL = "https://ourworldindata.org/grapher/average-monthly-surface-temperat
 CDS_URL = (
     "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means"
 )
+SOURCE = "ERA5 via Our World in Data"
 
+MEMBERS_PATH = REPO_ROOT / "_data" / "cvf_members.yml"
 OUTPUT_JSON = REPO_ROOT / "_data" / "warming_stripes.json"
-MONTHLY_CSV = REPO_ROOT / "_data" / "ghana_era5_monthly.csv"
-SVG_PATH = REPO_ROOT / "assets" / "img" / "stripes" / "ghana.svg"
+MONTHLY_CSV = REPO_ROOT / "_data" / "era5_monthly.csv"
+SVG_DIR = REPO_ROOT / "assets" / "img" / "stripes"
 
-ENTITY = "Ghana"
-# ERA5 monthly means for Ghana sit in a narrow band. A value outside it means
-# the file schema changed or a row was truncated, and the stripes must not update.
-PLAUSIBLE_C = (15.0, 45.0)
+# Wide enough for a global mean (~12 °C) and a hot tropical month, narrow
+# enough to reject a Kelvin value or a truncated field.
+PLAUSIBLE_C = (-60.0, 55.0)
 BASELINE_START, BASELINE_END = 1971, 2000
+REQUIRED_START = (1940, 1)
+EARLY_YEARS = range(1940, 1970)
+LATE_YEARS = range(2016, 2026)
 
 MONTHS = (
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -69,77 +79,96 @@ def month_end(year: int, month: int) -> date:
     return date(year, month, calendar.monthrange(year, month)[1])
 
 
+def next_month(year: int, month: int) -> tuple[int, int]:
+    return (year + 1, 1) if month == 12 else (year, month + 1)
+
+
 def fetch_text(session, url: str) -> str:
     response = session.get(url, timeout=180)
     response.raise_for_status()
     return response.text
 
 
-def parse_ghana(csv_text: str) -> list[tuple[int, int, float]]:
-    """Monthly country means for Ghana, oldest first. Raises if the file is unusable."""
-    rows = []
+def load_rows(csv_text: str) -> dict[str, list[tuple[int, int, float]]]:
     reader = csv.DictReader(io.StringIO(csv_text))
     fields = set(reader.fieldnames or [])
     if "entity" not in fields or "month" not in fields or "temperature_2m" not in fields:
         raise SystemExit(f"unexpected CSV columns: {reader.fieldnames}")
+    grouped: dict[str, list[tuple[int, int, float]]] = {}
     for row in reader:
-        if row.get("entity") != ENTITY:
-            continue
+        entity = row.get("entity") or ""
         try:
             year_s, month_s = row["month"].split("-")
             year, month = int(year_s), int(month_s)
             value = float(row["temperature_2m"])
-        except (TypeError, ValueError) as exc:
-            raise SystemExit(f"unreadable Ghana row {row!r}: {exc}") from exc
+        except (TypeError, ValueError):
+            continue
         if not 1 <= month <= 12 or value != value:
-            raise SystemExit(f"rejected Ghana row {row!r}")
-        if not PLAUSIBLE_C[0] <= value <= PLAUSIBLE_C[1]:
-            raise SystemExit(f"Ghana temperature {value} °C in {year}-{month:02d} is outside {PLAUSIBLE_C}")
-        rows.append((year, month, value))
+            continue
+        grouped.setdefault(entity, []).append((year, month, value))
+    for rows in grouped.values():
+        rows.sort()
+    return grouped
+
+
+def contiguous_through(rows: list[tuple[int, int, float]], end: tuple[int, int]) -> str | None:
+    """Return an error string, or None when `rows` is exactly 1940-01..end."""
     if not rows:
-        raise SystemExit("the CSV contained no Ghana rows")
-    rows.sort()
-    seen = set()
-    for year, month, _value in rows:
-        if (year, month) in seen:
-            raise SystemExit(f"duplicate month {year}-{month:02d}")
-        seen.add((year, month))
-    # No gaps, and no month that has not finished yet. A hole or a future
-    # month would mean the file is not the continuous observed series.
+        return "no rows"
     today = date.today()
-    expect_y, expect_m = rows[0][0], rows[0][1]
-    for year, month, _value in rows:
-        if (year, month) != (expect_y, expect_m):
-            raise SystemExit(
-                f"gap in the Ghana series: expected {expect_y}-{expect_m:02d}, "
-                f"found {year}-{month:02d}. Not filling it."
-            )
+    seen: set[tuple[int, int]] = set()
+    expect = REQUIRED_START
+    for year, month, value in rows:
+        if (year, month) < REQUIRED_START:
+            continue
+        if (year, month) in seen:
+            return f"duplicate {year}-{month:02d}"
+        if not PLAUSIBLE_C[0] <= value <= PLAUSIBLE_C[1]:
+            return f"{value} °C in {year}-{month:02d} is outside {PLAUSIBLE_C}"
         if month_end(year, month) > today:
-            raise SystemExit(f"{year}-{month:02d} has not ended yet ({today.isoformat()}); refusing it")
-        expect_m += 1
-        if expect_m == 13:
-            expect_y, expect_m = expect_y + 1, 1
-    return rows
+            return f"{year}-{month:02d} has not ended ({today.isoformat()})"
+        if (year, month) != expect:
+            return f"gap: expected {expect[0]}-{expect[1]:02d}, found {year}-{month:02d}"
+        seen.add((year, month))
+        expect = next_month(year, month)
+        if (year, month) == end:
+            return None
+    return f"ends at {rows[-1][0]}-{rows[-1][1]:02d}, short of {end[0]}-{end[1]:02d}"
 
 
-def monthly_anomalies(rows: list[tuple[int, int, float]]) -> dict[tuple[int, int], float]:
-    """Anomaly versus the 1971-2000 mean of the same calendar month."""
-    by_month: dict[int, list[float]] = {m: [] for m in range(1, 13)}
-    values = {(y, m): t for y, m, t in rows}
+def latest_finished_month(rows: list[tuple[int, int, float]]) -> tuple[int, int] | None:
+    """Last month of a contiguous run from January 1940 that has already ended."""
+    today = date.today()
+    expect = REQUIRED_START
+    last = None
+    seen: set[tuple[int, int]] = set()
+    for year, month, value in rows:
+        if (year, month) < REQUIRED_START:
+            continue
+        if (year, month) in seen or (year, month) != expect:
+            break
+        if not PLAUSIBLE_C[0] <= value <= PLAUSIBLE_C[1]:
+            break
+        if month_end(year, month) > today:
+            break
+        seen.add((year, month))
+        last = (year, month)
+        expect = next_month(year, month)
+    return last
+
+
+def monthly_anomalies(rows: list[tuple[int, int, float]], end: tuple[int, int]) -> dict[tuple[int, int], float]:
+    values = {(y, m): t for y, m, t in rows if REQUIRED_START <= (y, m) <= end}
+    clim = {}
     for month in range(1, 13):
-        for year in range(BASELINE_START, BASELINE_END + 1):
-            if (year, month) not in values:
-                raise SystemExit(f"baseline is missing {year}-{month:02d}")
-            by_month[month].append(values[(year, month)])
-    clim = {m: statistics.fmean(samples) for m, samples in by_month.items()}
+        samples = [values[(year, month)] for year in range(BASELINE_START, BASELINE_END + 1)]
+        if len(samples) != 30:
+            raise SystemExit(f"baseline month {month} has {len(samples)} years")
+        clim[month] = statistics.fmean(samples)
     return {key: temp - clim[key[1]] for key, temp in values.items()}
 
 
 def annual_series(anomalies: dict[tuple[int, int], float]) -> tuple[dict[int, float], int | None, int]:
-    """Complete years, plus a trailing partial year if it runs from January with no gaps.
-
-    Returns (year -> anomaly, partial year or None, last month number).
-    """
     by_year: dict[int, list[int]] = {}
     for year, month in anomalies:
         by_year.setdefault(year, []).append(month)
@@ -151,32 +180,63 @@ def annual_series(anomalies: dict[tuple[int, int], float]) -> tuple[dict[int, fl
         months_sorted = sorted(months)
         if months_sorted != list(range(1, len(months_sorted) + 1)):
             raise SystemExit(f"{year} is not a contiguous run from January: {months_sorted}")
+        mean = statistics.fmean(anomalies[(year, m)] for m in months_sorted)
         if len(months_sorted) == 12:
-            annual[year] = statistics.fmean(anomalies[(year, m)] for m in months_sorted)
+            annual[year] = mean
             continue
         if year != last_year:
             raise SystemExit(f"{year} is an incomplete year in the middle of the series")
         partial = year
-        annual[year] = statistics.fmean(anomalies[(year, m)] for m in months_sorted)
+        annual[year] = mean
     return annual, partial, last_month
+
+
+def warming_figure(stripes: list[dict], partial_year: int | None) -> float:
+    by_year = {s["year"]: s["anomaly"] for s in stripes if s["year"] != partial_year}
+    early = [by_year[year] for year in EARLY_YEARS if year in by_year]
+    late = [by_year[year] for year in LATE_YEARS if year in by_year]
+    if len(early) != 30 or len(late) != 10:
+        raise SystemExit(f"warming window is short: {len(early)} early years, {len(late)} late years")
+    return round(statistics.fmean(late) - statistics.fmean(early), 2)
+
+
+def labels(name: str, first_year: int, last_year: int, last_month: int, partial_year: int | None) -> tuple[str, str, str]:
+    month_name = MONTHS[last_month - 1]
+    if partial_year:
+        partial_label = f"Jan–{month_name}"
+        span_label = f"{first_year}–{month_name} {last_year}"
+        svg_label = (
+            f"Warming stripes for {name}, {first_year} to {month_name} {last_year}. "
+            f"{last_year} is the mean of {partial_label} anomalies only."
+        )
+    else:
+        partial_label = ""
+        span_label = f"{first_year}–{last_year}"
+        svg_label = f"Warming stripes for {name}, {first_year} to {last_year}"
+    return partial_label, span_label, svg_label
 
 
 def metadata_note(meta: dict) -> dict:
     column = (meta.get("columns") or {}).get("temperature_2m") or {}
     updated = column.get("lastUpdated") or ""
     citation = column.get("citationLong") or column.get("citationShort") or ""
+    description = column.get("descriptionProcessing") or ""
     if not updated or not citation:
         raise SystemExit("OWID metadata did not include lastUpdated and a citation")
-    return {"dataset_updated": updated, "citation": citation}
+    return {"dataset_updated": updated, "citation": citation, "processing": description}
 
 
-def write_monthly_csv(rows, anomalies) -> None:
+def write_monthly_csv(tables: list[tuple[str, list[tuple[int, int, float]], dict]]) -> None:
     MONTHLY_CSV.parent.mkdir(parents=True, exist_ok=True)
     with MONTHLY_CSV.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["year", "month", "temperature_c", "anomaly_c"])
-        for year, month, temp in rows:
-            writer.writerow([year, f"{month:02d}", f"{temp:.6f}", f"{anomalies[(year, month)]:.6f}"])
+        writer.writerow(["slug", "year", "month", "temperature_c", "anomaly_c"])
+        for slug, rows, anomalies in tables:
+            for year, month, temp in rows:
+                key = (year, month)
+                if key not in anomalies:
+                    continue
+                writer.writerow([slug, year, f"{month:02d}", f"{temp:.6f}", f"{anomalies[key]:.6f}"])
 
 
 def main() -> int:
@@ -186,99 +246,149 @@ def main() -> int:
         log("requests is not installed; run `pip install -r scripts/requirements.txt`")
         return 2
 
-    session = requests.Session()
-    session.headers["User-Agent"] = "akumenyi.github.io warming-stripes sync"
-
-    try:
-        csv_text = fetch_text(session, CSV_URL)
-        meta = metadata_note(session.get(META_URL, timeout=60).json())
-    except Exception as exc:  # noqa: BLE001
-        log(f"Ghana: fetch failed ({type(exc).__name__}: {exc}). Leaving the existing stripes.")
+    members = yaml.safe_load(MEMBERS_PATH.read_text(encoding="utf-8")) or []
+    targets = [entry for entry in members if entry.get("generator") == "era5-owid"]
+    if not targets:
+        log("no era5-owid entries in _data/cvf_members.yml")
         return 0
 
-    rows = parse_ghana(csv_text)
-    anomalies = monthly_anomalies(rows)
-    annual, partial_year, last_month = annual_series(anomalies)
-    built = build_stripes(annual, start_year=min(annual))
+    session = requests.Session()
+    session.headers["User-Agent"] = "akumenyi.github.io warming-stripes sync"
+    try:
+        grouped = load_rows(fetch_text(session, CSV_URL))
+        meta = metadata_note(session.get(META_URL, timeout=60).json())
+    except Exception as exc:  # noqa: BLE001
+        log(f"ERA5 fetch failed ({type(exc).__name__}: {exc}). Leaving the existing stripes.")
+        return 0
 
-    first_year, last_year = built["first_year"], built["last_year"]
-    month_name = MONTHS[last_month - 1]
-    if partial_year:
-        partial_label = f"Jan–{month_name}"
-        span_label = f"{first_year}–{month_name} {last_year}"
-        svg_label = (
-            f"Warming stripes for Ghana, {first_year} to {month_name} {last_year}. "
-            f"{last_year} is the mean of {partial_label} anomalies only."
-        )
-    else:
-        partial_label = ""
-        span_label = f"{first_year}–{last_year}"
-        svg_label = f"Warming stripes for Ghana, {first_year} to {last_year}"
-
-    # The warming figure on the card compares complete years only, so a
-    # partial final year does not pull the latest decade.
-    complete = [s for s in built["stripes"] if s["year"] != partial_year]
-    if len(complete) < 40:
-        raise SystemExit(f"only {len(complete)} complete years; refusing to draw")
-    warming = round(
-        statistics.fmean(s["anomaly"] for s in complete[-10:])
-        - statistics.fmean(s["anomaly"] for s in complete[:30]),
-        2,
-    )
-    partial_anomaly = next(s["anomaly"] for s in built["stripes"] if s["year"] == partial_year) if partial_year else None
-
-    SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SVG_PATH.write_text(render_svg("Ghana", built, label=svg_label), encoding="utf-8")
-    write_monthly_csv(rows, anomalies)
+    # The latest month is the furthest contiguous run from 1940-01 that any
+    # requested entity actually has. Others must reach that same month.
+    ends = []
+    for entry in targets:
+        rows = grouped.get(entry.get("owid") or entry["name"], [])
+        end = latest_finished_month(rows)
+        if end:
+            ends.append(end)
+    if not ends:
+        log("no requested entity has a contiguous series from 1940-01. Leaving existing stripes.")
+        return 0
+    end = max(ends)
+    log(f"latest finished month in the file: {end[0]}-{end[1]:02d}")
 
     previous = load_json(OUTPUT_JSON, {}) or {}
-    countries = list(previous.get("countries") or [])
-    record = {
-        "slug": "ghana",
-        "name": "Ghana",
-        "region": "West Africa",
-        "reported_name": "Ghana",
-        "local": True,
-        "feature": True,
-        "first_year": first_year,
-        "last_year": last_year,
-        "last_month": f"{last_year}-{last_month:02d}",
-        "partial_year": partial_year,
-        "partial_label": partial_label,
-        "span_label": span_label,
-        "years": len(built["stripes"]),
-        "baseline": "1971-2000",
-        "scale_window": f"{first_year}-2000",
-        "scale": built["scale"],
-        "warming": warming,
-        "anomaly_partial_c": partial_anomaly,
-        "source": "ERA5 via Our World in Data",
+    previous_countries = {c["slug"]: c for c in previous.get("countries", [])}
+    built: dict[str, dict] = {}
+    tables = []
+    failures: list[str] = []
+
+    for entry in targets:
+        slug = entry["slug"]
+        entity = entry.get("owid") or entry["name"]
+        rows = grouped.get(entity, [])
+        problem = contiguous_through(rows, end)
+        if problem:
+            failures.append(f"{slug}: {problem}; left on the previous file")
+            log(f"{slug}: NOT updated ({problem})")
+            continue
+        try:
+            anomalies = monthly_anomalies(rows, end)
+            annual, partial_year, last_month = annual_series(anomalies)
+            drawn = build_stripes(annual, start_year=min(annual))
+            warming = warming_figure(drawn["stripes"], partial_year)
+        except SystemExit as exc:
+            failures.append(f"{slug}: {exc}; left on the previous file")
+            log(f"{slug}: NOT updated ({exc})")
+            continue
+
+        partial_label, span_label, svg_label = labels(
+            entry["name"], drawn["first_year"], drawn["last_year"], last_month, partial_year
+        )
+        partial_anomaly = None
+        if partial_year:
+            partial_anomaly = next(s["anomaly"] for s in drawn["stripes"] if s["year"] == partial_year)
+        SVG_DIR.mkdir(parents=True, exist_ok=True)
+        (SVG_DIR / f"{slug}.svg").write_text(render_svg(entry["name"], drawn, label=svg_label), encoding="utf-8")
+        kept = [(y, m, t) for y, m, t in rows if REQUIRED_START <= (y, m) <= end]
+        tables.append((slug, kept, anomalies))
+        old = previous_countries.get(slug, {}).get("warming")
+        built[slug] = {
+            "slug": slug,
+            "name": entry["name"],
+            "region": entry.get("region", ""),
+            "reported_name": entity,
+            "domain": entry.get("domain", ""),
+            "local": True,
+            "feature": bool(entry.get("feature")),
+            "first_year": drawn["first_year"],
+            "last_year": drawn["last_year"],
+            "last_month": f"{drawn['last_year']}-{last_month:02d}",
+            "partial_year": partial_year,
+            "partial_label": partial_label,
+            "span_label": span_label,
+            "years": len(drawn["stripes"]),
+            "baseline": "1971-2000",
+            "scale_window": f"{drawn['first_year']}-2000",
+            "scale": drawn["scale"],
+            "warming": warming,
+            "warming_window": "2016-2025 minus 1940-1969",
+            "anomaly_partial_c": partial_anomaly,
+            "source": SOURCE,
+            "source_url": CHART_URL,
+            "dataset_url": CDS_URL,
+            "dataset_updated": meta["dataset_updated"],
+            "accessed": date.today().isoformat(),
+            "citation": meta["citation"],
+            "svg": f"/assets/img/stripes/{slug}.svg",
+        }
+        log(f"{slug}: {span_label}, warming {old} -> {warming}, partial anomaly {partial_anomaly}")
+
+    if not built:
+        log("no series updated")
+        return 0
+
+    write_monthly_csv(tables)
+    # The Ghana-only extract is replaced by the combined file.
+    legacy = REPO_ROOT / "_data" / "ghana_era5_monthly.csv"
+    if legacy.exists():
+        legacy.unlink()
+
+    countries = []
+    for entry in members:
+        slug = entry["slug"]
+        if slug in built:
+            countries.append(built[slug])
+        elif slug in previous_countries:
+            countries.append(previous_countries[slug])
+
+    sample = next(iter(built.values()))
+    shared_span = len({c["span_label"] for c in built.values()}) == 1
+    payload = dict(previous)
+    payload.update({
+        "generated_at": now_iso(),
+        "source": SOURCE,
         "source_url": CHART_URL,
         "dataset_url": CDS_URL,
         "dataset_updated": meta["dataset_updated"],
         "accessed": date.today().isoformat(),
         "citation": meta["citation"],
-        "svg": "/assets/img/stripes/ghana.svg",
-    }
-    replaced = False
-    for index, country in enumerate(countries):
-        if country.get("slug") == "ghana":
-            countries[index] = record
-            replaced = True
-            break
-    if not replaced:
-        countries.append(record)
-
-    payload = dict(previous)
-    payload["generated_at"] = now_iso()
-    payload["countries"] = countries
+        "method": (
+            "Monthly anomalies versus the 1971-2000 mean of each calendar month; "
+            "a year is the mean of those anomalies. Colour spans ±2.6σ of each "
+            "series' 1940-2000 annual anomalies. Warming is 2016-2025 minus 1940-1969."
+        ),
+        "span_label": sample["span_label"] if shared_span else "",
+        "partial_year": sample["partial_year"] if shared_span else None,
+        "partial_label": sample["partial_label"] if shared_span else "",
+        "domain_note": (
+            "World (OWID entity World, code OWID_WRL) is the mean over land and ocean. "
+            "This indicator has no separate global-land series. "
+            "Each country is the land mean inside its national border."
+        ),
+        "failures": failures,
+        "countries": countries,
+    })
     write_json_if_changed(OUTPUT_JSON, payload)
-
-    log(
-        f"Ghana: {span_label}, {len(rows)} months, "
-        f"partial anomaly {partial_anomaly} °C, warming {warming} °C, "
-        f"OWID updated {meta['dataset_updated']}"
-    )
+    log(f"done: {len(built)} updated, {len(failures)} left unchanged, OWID updated {meta['dataset_updated']}")
     return 0
 
 
