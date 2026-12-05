@@ -213,7 +213,17 @@ the #ShowYourStripes convention. Records start in 1850 or when the country's rec
 The script reads the region name out of each Berkeley file and refuses to render a country
 whose file reports a different region, so a renamed slug cannot silently mislabel a chart.
 
-### Why countries stop at 2020, and how to move them on
+### Ghana
+
+Ghana is not fetched with the others. Berkeley Earth's public country file stops in
+December 2020, so `scripts/update_ghana_stripes.py` rebuilds it from a single ERA5
+country-mean series (Copernicus, via Our World in Data), including a partial final
+year when the file has not reached December. The dataset, the access date, the
+1971–2000 baseline and the last month included are recorded in `README.md`. The
+daily workflow runs that script after the Berkeley refresh, and the Berkeley script
+leaves `assets/img/stripes/ghana.svg` alone.
+
+### Why the other countries stop at 2020, and how to move them on
 
 Berkeley Earth froze its public per-country text files at December 2020. The global card
 reaches 2024 because it is pulled from a different, still-maintained file. Current country

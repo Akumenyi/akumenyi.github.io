@@ -17,6 +17,8 @@ METHOD, following the #ShowYourStripes convention:
   * colour scale spans +/- 2.6 standard deviations of the 1901-2000 annual
     values, mapped onto ColorBrewer RdBu reversed.
 Both reference windows fall back to the full record for a short series.
+Ghana is not built here: its series is ERA5, including a partial final year,
+and `scripts/update_ghana_stripes.py` owns that file.
 
 Usage:
     python scripts/warming_stripes.py                 # fetch and render
@@ -223,7 +225,7 @@ def build_stripes(series: dict[int, float], start_year: int = DEFAULT_START_YEAR
     }
 
 
-def render_svg(name: str, built: dict) -> str:
+def render_svg(name: str, built: dict, label: str | None = None) -> str:
     """A viewBox-only SVG that stretches to whatever box the CSS gives it."""
     stripes = built["stripes"]
     # Rects overlap by a hair: at fractional scales adjacent 1-unit rects leave
@@ -232,7 +234,7 @@ def render_svg(name: str, built: dict) -> str:
         f'<rect x="{i}" y="0" width="1.02" height="1" fill="{s["colour"]}"/>'
         for i, s in enumerate(stripes)
     )
-    label = f"Warming stripes for {name}, {built['first_year']} to {built['last_year']}"
+    label = label or f"Warming stripes for {name}, {built['first_year']} to {built['last_year']}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {len(stripes)} 1" '
         f'preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="{label}">'
@@ -269,9 +271,10 @@ def main() -> int:
     parser.add_argument("--offline", action="store_true", help="skip fetching; report current state")
     args = parser.parse_args()
 
-    members = yaml.safe_load(MEMBERS_PATH.read_text(encoding="utf-8")) or []
+    all_members = yaml.safe_load(MEMBERS_PATH.read_text(encoding="utf-8")) or []
+    members = all_members
     if args.only:
-        members = [m for m in members if m["slug"] == args.only]
+        members = [m for m in all_members if m["slug"] == args.only]
 
     previous = load_json(OUTPUT_PATH, {}) or {}
     previous_countries = {c["slug"]: c for c in previous.get("countries", [])}
@@ -293,6 +296,16 @@ def main() -> int:
     countries, failures = [], []
     for entry in members:
         slug = entry["slug"]
+        # Ghana is a different product (ERA5 country means, including a partial
+        # final year). Rebuilding it here would overwrite that file with the
+        # Berkeley archive, which stops at December 2020.
+        if entry.get("generator") == "era5-owid":
+            if slug in previous_countries and (SVG_DIR / f"{slug}.svg").exists():
+                countries.append(previous_countries[slug])
+                log(f"{slug}: kept (maintained by scripts/update_ghana_stripes.py)")
+            else:
+                log(f"{slug}: no stripes yet — run scripts/update_ghana_stripes.py")
+            continue
         text = fetch(session, entry)
         if not text:
             failures.append(slug)
@@ -339,6 +352,16 @@ def main() -> int:
             "svg": f"/assets/img/stripes/{slug}.svg",
         })
         log(f"{slug}: {built['first_year']}-{built['last_year']}, {len(built['stripes'])} years")
+
+    # `--only` rebuilds one slug. Put the countries this run did not touch
+    # back, or the data file would forget them.
+    if args.only:
+        rebuilt = {c["slug"]: c for c in countries}
+        merged = []
+        for prev in previous.get("countries", []):
+            merged.append(rebuilt.pop(prev["slug"], prev))
+        merged.extend(rebuilt.values())
+        countries = merged
 
     payload = {
         "generated_at": now_iso(),

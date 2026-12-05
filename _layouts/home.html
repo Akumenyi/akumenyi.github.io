@@ -4,25 +4,28 @@ layout: default
 {%- assign p = site.profile -%}
 {%- assign pubs = site.data.publications.publications -%}
 
-<section class="hero">
+{%- assign hero_stripe = site.data.warming_stripes.countries | where: "slug", page.stripes | first -%}
+<section class="hero hero-home">
   {% include stripes-backdrop.html country=page.stripes variant="hero" caption=false %}
-  <canvas class="hero-field" data-isobars aria-hidden="true"></canvas>
-  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
+      <p class="hero-headline">Science for the <span class="hero-accent">1.9 billion people</span> on the front line of climate change.</p>
+
       <p class="eyebrow eyebrow-hero">
-        <span class="pulse" aria-hidden="true"></span>
-        <span>{{ p.role }}, <a href="{{ p.affiliation_url }}" target="_blank" rel="noopener">{{ p.affiliation_short }}</a>{% if p.secondary_role %} · {{ p.secondary_role }}, <a href="{{ p.secondary_affiliation_url }}" target="_blank" rel="noopener">{{ p.secondary_affiliation_short }}</a>{% endif %} · {{ p.location }}</span>
+        <span class="eyebrow-item"><span class="pulse" aria-hidden="true"></span><span>{{ p.role }}, <a href="{{ p.affiliation_url }}" target="_blank" rel="noopener">{{ p.affiliation_short }}</a></span></span>
+        {%- if p.secondary_role -%}
+        <span class="eyebrow-sep" aria-hidden="true">·</span>
+        <span class="eyebrow-item">{{ p.secondary_role }}, <a href="{{ p.secondary_affiliation_url }}" target="_blank" rel="noopener">{{ p.secondary_affiliation_short }}</a></span>
+        {%- endif -%}
+        <span class="eyebrow-sep" aria-hidden="true">·</span>
+        <span class="eyebrow-item">{{ p.location }}</span>
       </p>
 
       <h1 class="hero-name">
         Kwesi <em>A.</em><br>Quagraine<span class="hero-suffix">, {{ p.honorific_suffix }}</span>
       </h1>
-
-      {%- for para in site.tagline -%}
-      <p class="hero-tagline">{{ para }}</p>
-      {%- endfor -%}
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="{{ '/research/' | relative_url }}">The research {% include icon.html name="arrow" %}</a>
@@ -41,6 +44,19 @@ layout: default
     </figure>
   </div>
 
+  {%- if hero_stripe -%}
+  <p class="stripes-caption hero-stripes-caption">
+    <a href="{{ hero_stripe.source_url | default: site.data.warming_stripes.source_url }}" target="_blank" rel="noopener"
+       title="{{ hero_stripe.citation | default: site.data.warming_stripes.method }}">
+      {%- if hero_stripe.span_label -%}
+        {%- assign hero_span = hero_stripe.span_label -%}
+      {%- else -%}
+        {%- assign hero_span = hero_stripe.first_year | append: "–" | append: hero_stripe.last_year -%}
+      {%- endif -%}
+      Warming stripes for {{ hero_stripe.name }}, {{ hero_span }}
+    </a>
+  </p>
+  {%- endif -%}
 </section>
 
 {% include news.html %}

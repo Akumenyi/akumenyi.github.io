@@ -24,10 +24,14 @@
   url: "https://berkeley-earth-temperature.s3.us-west-1.amazonaws.com/Global/Complete_TAVG_complete.txt"
   feature: true
 
+# Ghana is not read from the Berkeley archive (that file stops in December
+# 2020). scripts/update_ghana_stripes.py draws it from ERA5 country means.
+# `generator` tells warming_stripes.py to leave the SVG and this entry alone.
 - slug: ghana
   name: "Ghana"
   region: "West Africa"
   feature: true
+  generator: era5-owid
 
 - slug: kenya
   name: "Kenya"
