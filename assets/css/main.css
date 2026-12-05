@@ -1017,10 +1017,14 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
   opacity: .85;
 }
 
-/* Home-page grid of member-state stripes. */
+/* Home-page grid of member-state stripes. Eight cards: four across on a
+   wide screen (4×2), two across on a tablet (2×4), one column on a phone. */
 .stripes-grid {
   display: grid; gap: .9rem;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1099px) {
+  .stripes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stripe-card {
   margin: 0; overflow: hidden; border-radius: var(--radius-sm);
@@ -1037,6 +1041,7 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
 .stripes-note { margin: 1.4rem 0 0; font-size: .84rem; color: var(--text-mute); max-width: 76ch; }
 
 @media (max-width: 720px) {
+  .stripes-grid { grid-template-columns: 1fr; }
   .stripes-caption { position: static; margin-top: 1rem; }
   .stripe-card img { height: 66px; }
 }

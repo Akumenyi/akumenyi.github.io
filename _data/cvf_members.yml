@@ -29,6 +29,16 @@
   region: "West Africa"
   feature: true
 
+- slug: kenya
+  name: "Kenya"
+  region: "East Africa"
+  feature: true
+
+- slug: mozambique
+  name: "Mozambique"
+  region: "Southern Africa"
+  feature: true
+
 - slug: bangladesh
   name: "Bangladesh"
   region: "South Asia"
@@ -39,26 +49,6 @@
   region: "Southeast Asia"
   feature: true
 
-- slug: kenya
-  name: "Kenya"
-  region: "East Africa"
-  feature: true
-
-- slug: ethiopia
-  name: "Ethiopia"
-  region: "East Africa"
-  feature: true
-
-- slug: malawi
-  name: "Malawi"
-  region: "Southern Africa"
-  feature: true
-
-- slug: mozambique
-  name: "Mozambique"
-  region: "Southern Africa"
-  feature: true
-
 # Berkeley Earth has no separate Maldives land record — too little land area
 # and too few stations — so Fiji stands in for the small island states here.
 - slug: fiji
@@ -66,47 +56,18 @@
   region: "Small island states"
   feature: true
 
-- slug: vanuatu
-  name: "Vanuatu"
-  region: "Pacific"
-  feature: true
-
-- slug: nepal
-  name: "Nepal"
-  region: "South Asia"
-  feature: true
-
 - slug: costa-rica
   name: "Costa Rica"
   region: "Latin America"
   feature: true
 
-- slug: senegal
-  name: "Senegal"
-  region: "West Africa"
-  feature: true
-
-- slug: vietnam
-  name: "Vietnam"
-  region: "Southeast Asia"
-  feature: true
-
-- slug: madagascar
-  name: "Madagascar"
+# Not on the home grid. Projects and one blog post still use these backdrops.
+- slug: malawi
+  name: "Malawi"
   region: "Southern Africa"
-  feature: true
+  feature: false
 
-- slug: rwanda
-  name: "Rwanda"
-  region: "East Africa"
-  feature: true
-
-- slug: honduras
-  name: "Honduras"
-  region: "Latin America"
-  feature: true
-
-- slug: sri-lanka
-  name: "Sri Lanka"
-  region: "South Asia"
-  feature: true
+- slug: vanuatu
+  name: "Vanuatu"
+  region: "Pacific"
+  feature: false
