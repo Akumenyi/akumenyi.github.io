@@ -62,9 +62,22 @@ layout: default
 {% include news.html %}
 
 {%- if content and content != "" -%}
+{%- comment -%}
+  The pull quote is its own sentence, not a repeat of the bio, so it stays
+  in the accessibility tree. The stripes under it are decoration.
+{%- endcomment -%}
+{%- assign about_stripes = site.data.warming_stripes.countries | where: "slug", "ghana" | first -%}
 <section class="section section-about" id="about">
-  <div class="wrap">
+  <div class="wrap about-layout">
     <div class="prose prose-about">{{ content }}</div>
+    <figure class="about-pull">
+      <blockquote class="about-quote">
+        <p>For climate-vulnerable countries, climate change is not a future risk but <span class="about-quote-accent">a present constraint</span> on development, fiscal space, and sovereignty.</p>
+      </blockquote>
+      {%- if about_stripes -%}
+      <span class="about-quote-rule" aria-hidden="true" style="background-image: url('{{ about_stripes.svg | relative_url }}')"></span>
+      {%- endif -%}
+    </figure>
   </div>
 </section>
 {%- endif -%}

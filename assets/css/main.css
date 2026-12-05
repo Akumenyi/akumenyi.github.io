@@ -686,6 +686,75 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
 .prose-about p { font-size: 1.05rem; }
 .prose-about p:last-child { margin-bottom: 0; }
 
+/* On a wide screen the bio used to stop at ~60% of the container and leave
+   the rest blank. The spare column is a pull quote. Below 960px the same
+   quote follows the paragraphs at full width, a step smaller, so a phone
+   still gets the sentence without a second column to overflow. */
+.about-pull { margin: 1.7rem 0 0; padding: 0; min-width: 0; }
+.about-quote {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.05rem;
+  border: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.18rem, 1.02rem + 0.7vw, 1.42rem);
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.about-quote p { margin: 0; }
+.about-quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .18em;
+  bottom: .18em;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--grad);
+}
+.about-quote-accent {
+  font-weight: 600;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.about-quote-rule {
+  display: block;
+  height: 4px;
+  width: min(9rem, 70%);
+  margin: 1rem 0 0 1.05rem;
+  border-radius: 2px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 960px) {
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 65ch) minmax(16.25rem, 1fr);
+    column-gap: clamp(1.75rem, 3.2vw, 3.25rem);
+    align-items: center;
+  }
+  .about-layout > * { min-width: 0; }
+  .about-layout .prose-about { max-width: none; }
+  .about-pull { margin: 0; }
+  .about-quote {
+    padding-left: 1.2rem;
+    font-size: clamp(1.45rem, 1.02rem + 0.95vw, 2.05rem);
+    line-height: 1.28;
+    letter-spacing: -.022em;
+  }
+  /* The accent is three words. Keeping them on one line needs a column
+     at least ~16rem wide; below that the phrase wraps inside the quote. */
+  .about-quote-accent { white-space: nowrap; }
+  .about-quote-rule { margin: 1.15rem 0 0 1.2rem; }
+}
+
 /* Homepage rhythm is looser than a phone can afford. These follow the
    shared section rules so they win on small screens. */
 @media (max-width: 720px) {
