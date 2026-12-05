@@ -729,6 +729,62 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
   .about-inner { gap: 1.25rem; }
 }
 
+/* ------------------------------------------------------------- news --- */
+
+/* A short list under the bio, before the longer homepage sections. The
+   about block gives up a little of its bottom padding only when this
+   list follows, so the two read as one compact intro. */
+.section-about:has(+ .section-news) {
+  padding-bottom: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+.section-news {
+  padding-top: 0;
+  padding-bottom: clamp(2.4rem, 4.6vw, 4.15rem);
+}
+.section-news .eyebrow { margin-bottom: .75rem; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-item {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: .3rem 1.1rem;
+  align-items: baseline;
+  padding: .62rem 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.news-item:last-child { border-bottom: 1px solid var(--line-soft); }
+.news-date {
+  font-family: var(--font-display);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-mute);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.news-text { margin: 0; color: var(--text); }
+.news-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+  text-decoration-color: color-mix(in srgb, var(--azure) 45%, var(--line));
+}
+.news-text a:hover { color: var(--azure); text-decoration-color: var(--azure); }
+.news-more { margin: .85rem 0 0; }
+
+@media (max-width: 720px) {
+  .section-about:has(+ .section-news) { padding-bottom: 1.1rem; }
+  .section-news { padding-bottom: 1.7rem; }
+  .news-item {
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+    gap: .15rem .7rem;
+    padding: .55rem 0;
+    font-size: .9rem;
+  }
+  .news-date { font-size: .75rem; }
+}
+
 /* ------------------------------------------------------ updates + 404 --- */
 
 .updates-feed { padding: clamp(2rem, 5vw, 3rem) 0 1rem; }

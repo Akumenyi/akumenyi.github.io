@@ -1,0 +1,54 @@
+# Homepage "Recent news". Every date below is a full calendar date already
+# written in this repo. The include shows the five newest; the rest stay
+# queued so the list does not run dry. Skip anything whose month or day
+# is not stated.
+#
+# Sources:
+#   2026-12-03  media.md (SRM360 panel, December 3, 2026)
+#   2026-11-06  _posts/2026-11-06-four-years-above-the-line.md
+#   2026-09-03  _posts/2026-09-03-living-in-overshoot.md
+#   2026-08-31  _posts/2026-08-31-the-view-from-the-front-line.md
+#   2026-08-30  _posts/2026-08-30-a-hundred-kilometres-is-the-wrong-instrument.md
+#   2026-02-16  media.md (The Jolt, February 16, 2026)
+#   2026-01-28  media.md (Bad Idea #37, January 28, 2026)
+#   2025-11-05  media.md (Graphic Online, November 5, 2025)
+
+- date: "2026-12-03"
+  text: >-
+    Panellist on SRM360's live discussion "El Niño, Climate Change, and Solar Geoengineering" (with Jessica Wan and Theo Cox)
+  url: "https://srm360.org/video/el-nino-climate-change-and-solar-geoengineering-2026/"
+
+- date: "2026-11-06"
+  text: >-
+    "Four years above the line"
+  url: "/blog/four-years-above-the-line/"
+
+- date: "2026-09-03"
+  text: >-
+    "Living in Overshoot: What UNEP's New Report Means for Climate-Vulnerable Economies"
+  url: "/blog/living-in-overshoot/"
+
+- date: "2026-08-31"
+  text: >-
+    "The View From the Front Line: Why Climate Vulnerable Countries Need Risk-Risk Analysis Most"
+  url: "/blog/the-view-from-the-front-line/"
+
+- date: "2026-08-30"
+  text: >-
+    "A hundred kilometres is the wrong instrument for a question about a district"
+  url: "/blog/a-hundred-kilometres-is-the-wrong-instrument/"
+
+- date: "2026-02-16"
+  text: >-
+    The Jolt "A new guiding light for the energy transition" (host Sam Morgan), FORESIGHT Climate & Energy
+  url: "https://foresightmedia.com/story/sjnnlRjS-aBr411Ym-f88aa"
+
+- date: "2026-01-28"
+  text: >-
+    Bad Idea #37 "1.5 degrees" with Kwesi Quagraine and Erle Ellis, WePlanet
+  url: "https://www.youtube.com/watch?v=ogrYGPMQmJ8"
+
+- date: "2025-11-05"
+  text: >-
+    "Dr. Kwesi Quagraine warns: ‘Africa must be at the table in climate engineering decisions’", Graphic Online
+  url: "https://www.graphic.com.gh/news/general-news/dr-kwesi-quagraine-warns-africa-must-be-at-the-table-in-climate-engineering-decisions.html"
