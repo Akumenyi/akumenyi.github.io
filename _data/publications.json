@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T14:23:39+00:00",
+  "generated_at": "2026-12-05T03:02:18+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 44,
     "under_review": 0,
     "first_author": 15,
-    "citations": 730,
+    "citations": 732,
     "h_index": 12,
     "i10_index": 14,
     "since_year": 2013,
@@ -959,7 +959,7 @@
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s00484-025-02971-y.pdf",
       "type": "article",
       "status": "published",
-      "citations": 37,
+      "citations": 38,
       "openalex_id": "W4411920672",
       "topics": [
         "Climate Change and Health Impacts",
@@ -1180,7 +1180,7 @@
       "source": "manual",
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-024-00425-w",
-      "citations": 13,
+      "citations": 14,
       "openalex_id": "W4402355132",
       "first_author": false,
       "author_positions": [
