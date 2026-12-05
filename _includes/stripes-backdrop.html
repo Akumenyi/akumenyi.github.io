@@ -26,11 +26,18 @@ photograph instead.
   {%- if country %}<span class="stripes-rule" style="background-image: url('{{ country.svg | relative_url }}')"></span>{% endif -%}
 </div>
 {%- unless include.caption == false or page.hero_image -%}
+{%- assign stripe_source = country.source | default: data.source -%}
+{%- assign stripe_url = country.source_url | default: data.source_url -%}
+{%- if country.span_label -%}
+  {%- assign stripe_span = country.span_label -%}
+{%- else -%}
+  {%- assign stripe_span = country.first_year | append: "–" | append: country.last_year -%}
+{%- endif -%}
 <p class="stripes-caption">
-  <a href="{{ data.source_url }}" target="_blank" rel="noopener"
-     title="Annual mean temperature anomalies, {{ data.method }}">
+  <a href="{{ stripe_url }}" target="_blank" rel="noopener"
+     title="{{ country.citation | default: data.method }}">
     <span class="stripes-swatch" style="background-image: url('{{ country.svg | relative_url }}')"></span>
-    {{ country.name }} · {{ country.first_year }}–{{ country.last_year }} · {{ data.source }}
+    {{ country.name }} · {{ stripe_span }} · {{ stripe_source }}
   </a>
 </p>
 {%- endunless -%}

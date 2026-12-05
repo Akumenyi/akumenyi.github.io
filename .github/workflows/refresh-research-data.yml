@@ -64,8 +64,14 @@ jobs:
 
       - name: Refresh warming stripes
         # Berkeley Earth updates country records infrequently, but this keeps
-        # them current and re-renders if the member list changes.
+        # them current and re-renders if the member list changes. Ghana is
+        # left untouched here; the next step owns that file.
         run: python scripts/warming_stripes.py
+
+      - name: Refresh Ghana warming stripes
+        # ERA5 country means, including a partial final year. A failed fetch
+        # leaves the committed stripes in place.
+        run: python scripts/update_ghana_stripes.py
 
       - name: Surface sync warnings
         # The fetchers deliberately never fail the build -- a bad network day

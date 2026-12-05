@@ -690,7 +690,19 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
    shared section rules so they win on small screens. */
 @media (max-width: 720px) {
   .hero { padding: 1.65rem 0 1.2rem; }
+  .hero-home { padding-bottom: 1.25rem; }
   .hero-inner { gap: 1.25rem; }
+  .hero-home .hero-portrait { max-width: 210px; }
+  .hero-home .eyebrow-hero {
+    font-size: .66rem; letter-spacing: .06em;
+    flex-direction: column; align-items: flex-start; gap: .16rem;
+  }
+  .hero-home .eyebrow-sep { display: none; }
+  .hero-home .hero-headline { font-size: clamp(1.45rem, 6.4vw, 1.85rem); margin-bottom: .7rem; }
+  .hero-home .hero-stripes-caption {
+    position: static; margin: .85rem 0 0; padding: 0 1.25rem;
+    text-align: left;
+  }
   .eyebrow { margin-bottom: .55rem; }
   .hero-name { margin-bottom: .6rem; }
   .hero-tagline { margin-bottom: .5rem; }
@@ -953,11 +965,58 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
 }
 }
 
-/* The hero eyebrow now carries two appointments plus a location, so it has to
-   wrap as text rather than as flex items — otherwise the status dot is
-   orphaned onto its own line. */
-.eyebrow-hero { display: block; }
-.eyebrow-hero .pulse { display: inline-block; vertical-align: middle; margin-right: .55rem; }
+/* The hero eyebrow now carries two appointments plus a location. Each one is
+   its own item, so a wrap falls between them instead of mid-phrase. */
+.eyebrow-hero { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .5rem; letter-spacing: .11em; line-height: 1.45; }
+.eyebrow-hero .eyebrow-item { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.eyebrow-hero .eyebrow-sep { color: var(--text-mute); }
+.eyebrow-hero .pulse { display: inline-block; vertical-align: middle; margin-right: 0; }
+
+/* Homepage hero: the statement leads, on top of full-saturation stripes.
+   The isobar field is not used here; it fights the stripes. */
+.hero-home { padding-bottom: clamp(3.1rem, 5vw, 4.1rem); }
+.hero-home .hero-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg,
+    rgba(7, 11, 20, .88) 0%,
+    rgba(7, 11, 20, .78) 26%,
+    rgba(7, 11, 20, .42) 46%,
+    rgba(7, 11, 20, .12) 64%,
+    rgba(7, 11, 20, 0) 82%);
+}
+:root[data-theme="light"] .hero-home .hero-scrim {
+  background: linear-gradient(100deg,
+    rgba(246, 244, 239, .94) 0%,
+    rgba(246, 244, 239, .86) 28%,
+    rgba(246, 244, 239, .5) 48%,
+    rgba(246, 244, 239, .14) 66%,
+    rgba(246, 244, 239, 0) 84%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .hero-home .hero-scrim {
+    background: linear-gradient(100deg,
+      rgba(246, 244, 239, .94) 0%,
+      rgba(246, 244, 239, .86) 28%,
+      rgba(246, 244, 239, .5) 48%,
+      rgba(246, 244, 239, .14) 66%,
+      rgba(246, 244, 239, 0) 84%);
+  }
+}
+.hero-home .hero-headline {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.72rem, 3.15vw, 2.6rem);
+  line-height: 1.16; letter-spacing: -.022em;
+  color: var(--text); margin: 0 0 .9rem; max-width: 18em;
+}
+.hero-home .hero-accent {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  white-space: nowrap;
+}
+.hero-home .hero-portrait img {
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px rgba(7, 11, 20, .35), 0 22px 48px -16px rgba(0, 0, 0, .7);
+}
+.hero-home .hero-stripes-caption { z-index: 2; }
 
 /* ---------------------------------------------------------- warming stripes --- */
 
@@ -1003,11 +1062,25 @@ a.chip:hover { color: var(--text); border-color: var(--accent); text-decoration:
 .page-head { overflow: hidden; }
 .page-head > .wrap, .hero > .wrap { position: relative; z-index: 1; }
 
-/* The hero already carries the isobar canvas, so its wash sits lower still. */
+/* The 404 hero still carries the isobar canvas, so its wash stays faint.
+   The homepage hero is the stripes themselves, at full saturation. */
 .stripes-backdrop.is-hero .stripes-wash { opacity: .07; }
 :root[data-theme="light"] .stripes-backdrop.is-hero .stripes-wash { opacity: .12; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .stripes-backdrop.is-hero .stripes-wash { opacity: .12; }
+}
+.hero-home .stripes-backdrop.is-hero .stripes-wash,
+:root[data-theme="light"] .hero-home .stripes-backdrop.is-hero .stripes-wash {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .hero-home .stripes-backdrop.is-hero .stripes-wash {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 /* Footer opens on a full-bleed stripe rule. */
