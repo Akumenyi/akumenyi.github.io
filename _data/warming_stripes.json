@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:15:22+00:00",
+  "generated_at": "2026-12-08T16:53:53+00:00",
   "source": "ERA5 via Our World in Data",
   "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
   "method": "Monthly anomalies versus the 1971-2000 mean of each calendar month; a year is the mean of those anomalies. Colour spans ±2.6σ of each series' 1940-2000 annual anomalies. Warming is 2016-2025 minus 1940-1969.",
@@ -30,7 +30,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/global.svg"
     },
@@ -59,7 +59,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/ghana.svg"
     },
@@ -88,7 +88,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/kenya.svg"
     },
@@ -117,7 +117,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/mozambique.svg"
     },
@@ -146,7 +146,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/bangladesh.svg"
     },
@@ -175,7 +175,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/philippines.svg"
     },
@@ -204,7 +204,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/fiji.svg"
     },
@@ -233,7 +233,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/costa-rica.svg"
     },
@@ -262,7 +262,7 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/malawi.svg"
     },
@@ -291,14 +291,14 @@
       "source_url": "https://ourworldindata.org/grapher/average-monthly-surface-temperature",
       "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
       "dataset_updated": "2026-11-11",
-      "accessed": "2026-12-07",
+      "accessed": "2026-12-08",
       "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
       "svg": "/assets/img/stripes/vanuatu.svg"
     }
   ],
   "dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
   "dataset_updated": "2026-11-11",
-  "accessed": "2026-12-07",
+  "accessed": "2026-12-08",
   "citation": "Contains modified Copernicus Climate Change Service information (2026) – with major processing by Our World in Data. “Monthly average” [dataset]. Contains modified Copernicus Climate Change Service information, “ERA5 monthly averaged data on single levels from 1940 to present 2” [original data].",
   "span_label": "1940–Oct 2026",
   "partial_year": 2026,
