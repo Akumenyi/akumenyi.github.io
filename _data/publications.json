@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-08T16:53:49+00:00",
+  "generated_at": "2026-12-09T19:07:08+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 44,
     "under_review": 0,
     "first_author": 15,
-    "citations": 736,
-    "h_index": 12,
+    "citations": 738,
+    "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
     "citation_source": "OpenAlex"
@@ -74,7 +74,7 @@
       "source": "manual",
       "manual": true,
       "open_access_url": "https://mdsoar.org/bitstreams/f8833e8b-fb91-4a1a-b75f-55d469586691/download",
-      "citations": 12,
+      "citations": 13,
       "openalex_id": "W7125672976",
       "first_author": true,
       "author_positions": [
@@ -959,7 +959,7 @@
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s00484-025-02971-y.pdf",
       "type": "article",
       "status": "published",
-      "citations": 38,
+      "citations": 39,
       "openalex_id": "W4411920672",
       "topics": [
         "Climate Change and Health Impacts",
@@ -1135,7 +1135,7 @@
       "manual": true,
       "url": "https://doi.org/10.1029/2024jd041070",
       "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2024JD041070",
-      "citations": 10,
+      "citations": 11,
       "openalex_id": "W4402031885",
       "first_author": false,
       "author_positions": [
