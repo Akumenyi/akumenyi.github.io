@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T19:07:08+00:00",
+  "generated_at": "2026-12-10T21:00:07+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 44,
     "under_review": 0,
     "first_author": 15,
-    "citations": 738,
+    "citations": 741,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -862,7 +862,7 @@
       "url": "https://doi.org/10.5194/egusphere-egu24-918",
       "type": "article",
       "status": "published",
-      "citations": 4,
+      "citations": 5,
       "openalex_id": "W4392589826",
       "topics": [
         "Climate change impacts on agriculture",
@@ -959,7 +959,7 @@
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s00484-025-02971-y.pdf",
       "type": "article",
       "status": "published",
-      "citations": 39,
+      "citations": 40,
       "openalex_id": "W4411920672",
       "topics": [
         "Climate Change and Health Impacts",
@@ -1379,7 +1379,7 @@
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-021-00203-y",
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s41748-021-00203-y.pdf",
-      "citations": 129,
+      "citations": 130,
       "openalex_id": "W3128498258",
       "first_author": false,
       "author_positions": [
