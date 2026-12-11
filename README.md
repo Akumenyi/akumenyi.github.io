@@ -51,14 +51,14 @@ latest month in the file is present. Nothing is filled in.
 | Chart | https://ourworldindata.org/grapher/average-monthly-surface-temperature |
 | CSV | https://ourworldindata.org/grapher/average-monthly-surface-temperature.csv?v=1&csvType=full&useColumnShortNames=true |
 | Copernicus | https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means |
-| OWID updated | 2026-11-11 |
-| Accessed | 2026-12-05 |
+| OWID updated | 2026-12-10 |
+| Accessed | 2026-12-11 |
 | Citation | Contains modified Copernicus Climate Change Service information (2026) — with major processing by Our World in Data. |
-| Years | January 1940–October 2026. 1,042 months in each series, no gaps. |
+| Years | January 1940–November 2026. 1,043 months in each series, no gaps. |
 | Baseline | 1971–2000 mean of each calendar month. A full year is the mean of its twelve monthly anomalies. |
 | Colour | ColorBrewer RdBu, spanning ±2.6 standard deviations of that series' 1940–2000 annual anomalies. |
-| Warming figure | 2016–2025 mean minus 1940–1969 mean. The partial year is not included. |
-| 2026 | Partial. The file ends at **October 2026**. Each 2026 stripe is the mean of the January–October anomalies. November was not in the file on the access date. |
+| Warming figure | 2016–2025 mean minus 1940–1969 mean. The partial year is not included, so adding November does not change it. |
+| 2026 | Partial. The file ends at **November 2026**. Each 2026 stripe is the mean of the January–November anomalies. |
 
 **World.** OWID's `World` entity (code `OWID_WRL`) for this indicator is the
 mean over land and ocean. The chart has no separate global-land series, so the
