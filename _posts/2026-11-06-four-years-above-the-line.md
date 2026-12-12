@@ -1,5 +1,6 @@
 ---
 title: "Four years above the line"
+description: "Copernicus expects 2023 through 2026 to finish above 1.5 degrees on average. October was the warmest October ever measured, and Niño 3.4 reached an all-time high."
 summary: "Copernicus reports the warmest October on record, an all-time Pacific temperature high and, for the first time, a four-year global average expected to exceed 1.5&#176;C. COP31 opens on Monday against exactly this backdrop."
 tags: [El Niño, Overshoot, Climate finance]
 stripes: global

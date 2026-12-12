@@ -1,5 +1,6 @@
 ---
 title: "The View From the Front Line: Why Climate Vulnerable Countries Need Risk-Risk Analysis Most"
+description: "Developing-country publics support solar radiation modification research more than wealthy-country publics, and worry more. Vulnerable countries need the comparison most."
 summary: "Publics in developing countries back research on solar radiation modification more than publics in the countries where it happens and worry more about its risks. That is a risk-risk problem seen from the front line."
 tags: [Geoengineering, Governance, Africa]
 stripes: ghana

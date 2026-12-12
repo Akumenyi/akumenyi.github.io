@@ -2,6 +2,7 @@
 # NOTE: this is a starter post written when the site was rebuilt, so the blog
 # tab was not empty on day one. Edit it, replace it, or delete the file.
 title: "A hundred kilometres is the wrong instrument for a question about a district"
+description: "Most solar geoengineering assessments run near a 100 km grid. That can answer a global-mean question, but not whether the rains arrive on time in one farming district."
 summary: "Most assessments of solar geoengineering run at grid spacings around 100 km. That is fine for a global-mean answer and close to useless for the decisions that will actually be taken."
 tags: [Geoengineering, Modelling, Africa]
 ---
