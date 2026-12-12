@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T22:07:36+00:00",
+  "generated_at": "2026-12-12T20:52:42+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 44,
     "under_review": 0,
     "first_author": 15,
-    "citations": 737,
+    "citations": 738,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -1728,7 +1728,7 @@
       "manual": true,
       "url": "https://doi.org/10.4236/ijg.2014.57060",
       "open_access_url": "https://content.scirp.org/pdf/ijg_2014061113545679.pdf",
-      "citations": 110,
+      "citations": 111,
       "openalex_id": "W1991937137",
       "first_author": false,
       "author_positions": [
