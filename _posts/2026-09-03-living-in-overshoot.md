@@ -1,5 +1,6 @@
 ---
 title: "Living in Overshoot: What UNEP's New Report Means for Climate-Vulnerable Economies"
+description: "UNEP's Limiting Overshoot report says the world will cross 1.5 degrees. The question is how far above it we go, how long we stay, and what it takes to come back down."
 summary: "UNEP has become the first UN agency to say plainly that the world will cross 1.5&#176;C, so the question is no longer whether we breach the limit but how far above it we go, how long we stay there and what it takes to come back down."
 tags: [Overshoot, Carbon removal, Governance]
 stripes: vanuatu
