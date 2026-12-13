@@ -22,8 +22,8 @@ Posts appear here on their own. A scheduled GitHub Action reads a feed of my Lin
 day and writes it into `_data/linkedin.json`, which this page renders — so what you see is whatever I
 last posted, not a snapshot someone remembered to update.
 
-LinkedIn does not offer a public read API for a member's own posts, so the sync runs through a feed
-URL rather than LinkedIn's own API. If a post is missing, it is almost certainly waiting on the next
+LinkedIn does not offer a public read API for a member’s own posts, so the sync runs through a feed
+URL rather than LinkedIn’s own API. If a post is missing, it is almost certainly waiting on the next
 daily run. The [full profile](https://www.linkedin.com/in/kwesiquagraine/){:target="_blank"}
 is always the definitive version.
 

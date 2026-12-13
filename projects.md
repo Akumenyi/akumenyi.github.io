@@ -33,7 +33,7 @@ description: "Projects, grants and consultancies of Kwesi A. Quagraine: HiLLA, t
     <div>
       <h3>Degrees Modelling Fund</h3>
       <p>In partnership with TWAS. Solar radiation management with stratospheric aerosol interactions with the Harmattan, and the
-         associated impacts on climate variables across Southern West Africa — Côte d'Ivoire, Ghana,
+         associated impacts on climate variables across Southern West Africa — Côte d’Ivoire, Ghana,
          Togo, Benin, Nigeria and Cameroon.</p>
       <span class="role">Co-Investigator</span>
     </div>

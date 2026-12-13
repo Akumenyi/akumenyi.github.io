@@ -9,9 +9,7 @@ layout: default
   <div class="wrap wrap-prose">
     <p class="eyebrow">
       <a href="{{ '/blog/' | relative_url }}">Blog</a>
-      <span aria-hidden="true">·</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
-      <span aria-hidden="true">·</span>
       <span>{{ minutes }} min read</span>
     </p>
     <h1>{{ page.title }}</h1>

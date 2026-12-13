@@ -15,13 +15,13 @@
     <figcaption>
       <b>{{ country.name }}</b>
       <span>{{ country.region }}</span>
-      <span class="stripe-span">{{ stripe_span }}{% if country.warming %} · +{{ country.warming }} °C{% endif %}</span>
+      <span class="stripe-span">{{ stripe_span }}{% if country.warming %}, +{{ country.warming }} °C{% endif %}</span>
     </figcaption>
   </figure>
   {%- endfor -%}
 </div>
 <p class="stripes-note">
-  Each bar is one year's mean temperature, blue for cooler than the 1971–2000 average and red for warmer.
+  Each bar is one year’s mean temperature, blue for cooler than the 1971–2000 average and red for warmer.
   Data: <a href="{{ data.source_url }}" target="_blank" rel="noopener">{{ data.source }}</a>{% if data.span_label %}, {{ data.span_label }}{% endif %}{% if data.partial_label %}; {{ data.partial_year }} is {{ data.partial_label }} only{% endif %}.
   World is the mean over land and ocean. Each country is the land mean inside its borders.
   The warming figure is 2016–2025 minus 1940–1969.
