@@ -17,6 +17,20 @@
 # to other researchers and must be left exactly as published.
 # ---------------------------------------------------------------------------
 
+# Earth's Future, 14 (12), e2025EF007413. First published 12 December 2026.
+# Kwesi A. Quagraine is a co-author (7th of 10). Open access (CC BY).
+- id: srm-crop-suitability-west-africa
+  title: "Potential Impact of Solar Radiation Management on Crop Agro-Climatic Suitability in West Africa"
+  authors: ["Egbebiyi, T. S.", "Arowolo, A. V.", "Ajayi, V. O.", "Okeyode, I. A.", "Ogunjo, S. T.", "Makinde, A. I.", "Quagraine, K. A.", "Folashade, M.", "Lennard, C.", "Klutse, N. A. B."]
+  year: 2026
+  venue: "Earth's Future"
+  type: article
+  status: published
+  doi: "10.1029/2025EF007413"
+  # Wiley / AGU open-access PDFs on this site use onlinelibrary pdfdirect links.
+  open_access_url: "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2025EF007413"
+  topics: ["Solar geoengineering", "Agriculture", "West Africa"]
+
 - id: replace-temperature-limits
   title: "As we breach 1.5 °C, we must replace temperature limits with clean-energy targets"
   authors: ["Quagraine, K. A.", "Lynas, M.", "Ellis, E. C."]
