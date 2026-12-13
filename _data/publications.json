@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T08:11:10+00:00",
+  "generated_at": "2026-12-13T20:03:43+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 738,
+    "citations": 744,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -142,7 +142,7 @@
       "source": "manual",
       "manual": true,
       "url": "https://doi.org/10.1175/bams-d-24-0155.1",
-      "citations": 3,
+      "citations": 4,
       "openalex_id": "W7123903725",
       "first_author": false,
       "author_positions": [
@@ -366,6 +366,7 @@
       "type": "article",
       "status": "published",
       "doi": "10.1029/2025EF007413",
+      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2025EF007413",
       "topics": [
         "Solar geoengineering",
         "Agriculture",
@@ -373,9 +374,9 @@
       ],
       "source": "manual",
       "manual": true,
-      "url": "https://doi.org/10.1029/2025EF007413",
-      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2025EF007413",
+      "url": "https://doi.org/10.1029/2025ef007413",
       "citations": 0,
+      "openalex_id": "W7250741192",
       "first_author": false,
       "author_positions": [
         "other",
@@ -875,7 +876,7 @@
       "manual": true,
       "url": "https://doi.org/10.1111/geoj.70039",
       "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/geoj.70039",
-      "citations": 4,
+      "citations": 5,
       "openalex_id": "W4412687475",
       "first_author": false,
       "author_positions": [
@@ -1424,7 +1425,7 @@
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-021-00203-y",
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s41748-021-00203-y.pdf",
-      "citations": 128,
+      "citations": 129,
       "openalex_id": "W3128498258",
       "first_author": false,
       "author_positions": [
@@ -1608,7 +1609,7 @@
       "manual": true,
       "url": "https://doi.org/10.3390/cli7090102",
       "open_access_url": "https://www.mdpi.com/2225-1154/7/9/102/pdf?version=1566643345",
-      "citations": 37,
+      "citations": 38,
       "openalex_id": "W2969350699",
       "first_author": false,
       "author_positions": [
@@ -1654,7 +1655,7 @@
       "manual": true,
       "url": "https://doi.org/10.1088/1748-9326/aab37b",
       "open_access_url": "https://iopscience.iop.org/article/10.1088/1748-9326/aab37b/pdf",
-      "citations": 133,
+      "citations": 134,
       "openalex_id": "W2791529021",
       "first_author": false,
       "author_positions": [
