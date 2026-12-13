@@ -29,6 +29,7 @@ His research covers climate extremes, stratospheric aerosol injection, and regio
 
 ## In the press / Interviews
 
+- ["The Other Side of the Table: What African researchers heard from African journalists on solar radiation modification" (co-author, with Hugo De Lemos, Trisha Patel and Alacia Armstrong)](https://www.climateresearchafrica.org/2026/12/11/the-other-side-of-the-table-what-african-researchers-heard-from-african-journalists-on-solar-radiation-modification/){:target="_blank"} — African Climate Intervention Research Hub, December 11, 2026.
 - ["El Niño, Climate Change, and Solar Geoengineering" (panellist, with Jessica Wan and Theo Cox)](https://srm360.org/video/el-nino-climate-change-and-solar-geoengineering-2026/){:target="_blank"} — SRM360, December 3, 2026.
 - [The Jolt "A new guiding light for the energy transition" (host Sam Morgan)](https://foresightmedia.com/story/sjnnlRjS-aBr411Ym-f88aa){:target="_blank"} — FORESIGHT Climate & Energy, February 16, 2026.
 - [Bad Idea #37 "1.5 degrees" with Kwesi Quagraine and Erle Ellis](https://www.youtube.com/watch?v=ogrYGPMQmJ8){:target="_blank"} — WePlanet, January 28, 2026.
@@ -37,7 +38,6 @@ His research covers climate extremes, stratospheric aerosol injection, and regio
 
 ## Public writing
 
-- [The Other Side of the Table: What African researchers heard from African journalists on solar radiation modification](https://www.climateresearchafrica.org/2026/12/11/the-other-side-of-the-table-what-african-researchers-heard-from-african-journalists-on-solar-radiation-modification/){:target="_blank"} — co-authored, African Climate Intervention Research Hub, December 11, 2026.
 - [As we breach 1.5 °C, we must replace temperature limits with clean-energy targets](https://www.nature.com/articles/d41586-026-00246-z){:target="_blank"} — Comment, *Nature*, 2026.
 - [Africa Must Lead the Governance of Solar Radiation Management](https://rdcu.be/eE8MH){:target="_blank"} — Comment, *Nature Climate Change*, 2025.
 - [The View From the Front Line]({{ '/blog/the-view-from-the-front-line/' | relative_url }}) — essay on this site. The essay says the views are the author’s own.
