@@ -8,7 +8,7 @@
 {%- if news and news.size > 0 -%}
 <section class="section section-news" id="news" aria-labelledby="news-heading">
   <div class="wrap">
-    <h2 id="news-heading" class="eyebrow">Recent news</h2>
+    <h2 id="news-heading" class="news-heading">Recent news</h2>
     <ul class="news-list">
       {%- for item in news limit: 5 -%}
       {%- assign parts = item.date | split: "-" -%}

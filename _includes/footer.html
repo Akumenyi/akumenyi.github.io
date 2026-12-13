@@ -43,7 +43,7 @@
     <p class="footer-stamp">
       Publication record synced
       <time datetime="{{ pubdata.generated_at }}">{{ pubdata.generated_at | date: site.date_format }}</time>
-      {%- if pubdata.metrics.citation_source %} · citations via {{ pubdata.metrics.citation_source }}{% endif -%}
+      {%- if pubdata.metrics.citation_source %}, citations via {{ pubdata.metrics.citation_source }}{% endif -%}
     </p>
     {%- endif -%}
   </div>

@@ -37,7 +37,7 @@ photograph instead.
   <a href="{{ stripe_url }}" target="_blank" rel="noopener"
      title="{{ country.citation | default: data.method }}">
     <span class="stripes-swatch" style="background-image: url('{{ country.svg | relative_url }}')"></span>
-    {{ country.name }} · {{ stripe_span }} · {{ stripe_source }}
+    {{ country.name }}, {{ stripe_span }}, {{ stripe_source }}
   </a>
 </p>
 {%- endunless -%}

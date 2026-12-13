@@ -14,12 +14,10 @@ layout: default
       <p class="hero-headline">Science for the <span class="hero-accent">1.9 billion people</span> on the front line of climate change.</p>
 
       <p class="eyebrow eyebrow-hero">
-        <span class="eyebrow-item"><span class="pulse" aria-hidden="true"></span><span>{{ p.role }}, <a href="{{ p.affiliation_url }}" target="_blank" rel="noopener">{{ p.affiliation_short }}</a></span></span>
+        <span class="eyebrow-item">{{ p.role }}, <a href="{{ p.affiliation_url }}" target="_blank" rel="noopener">{{ p.affiliation_short }}</a></span>
         {%- if p.secondary_role -%}
-        <span class="eyebrow-sep" aria-hidden="true">·</span>
         <span class="eyebrow-item">{{ p.secondary_role }}, <a href="{{ p.secondary_affiliation_url }}" target="_blank" rel="noopener">{{ p.secondary_affiliation_short }}</a></span>
         {%- endif -%}
-        <span class="eyebrow-sep" aria-hidden="true">·</span>
         <span class="eyebrow-item">{{ p.location }}</span>
       </p>
 
@@ -96,7 +94,6 @@ layout: default
 
     <div class="card-grid">
       <article class="card">
-        <span class="card-index">01</span>
         <h3>What does stratospheric aerosol injection do to extremes?</h3>
         <p>Global-mean cooling says almost nothing about the tails. Using ARISE-SAI and CESM2, I ask how
            the distribution of heavy rainfall, dry spells and heat shifts under deployment — and how that
@@ -105,7 +102,6 @@ layout: default
       </article>
 
       <article class="card">
-        <span class="card-index">02</span>
         <h3>Can we see intervention at regional scale?</h3>
         <p>A 100&nbsp;km grid cell is the wrong instrument for a question about a district. I use CESM
            regional refinement to downscale SAI experiments, so the answers arrive at a scale a national
@@ -114,7 +110,6 @@ layout: default
       </article>
 
       <article class="card">
-        <span class="card-index">03</span>
         <h3>How do large-scale processes co-behave?</h3>
         <p>Subtropical highs, monsoon onset and moisture transport do not act one at a time. My thesis work
            built indices and a co-behaviour method that treat them as a system — and used it to interrogate
@@ -123,7 +118,6 @@ layout: default
       </article>
 
       <article class="card">
-        <span class="card-index">04</span>
         <h3>Who gets to decide?</h3>
         <p>Africa carries the sharpest end of climate risk and the thinnest seat at the governance table.
            Alongside the modelling, I work on the case for African-led governance of solar radiation
@@ -201,7 +195,6 @@ layout: default
   <div class="wrap">
     <header class="section-head section-head-row">
       <div>
-        <p class="eyebrow">Writing</p>
         <h2>From the blog</h2>
       </div>
       <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>

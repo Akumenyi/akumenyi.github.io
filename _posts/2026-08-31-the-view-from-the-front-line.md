@@ -6,7 +6,7 @@ tags: [Geoengineering, Governance, Africa]
 stripes: ghana
 ---
 
-*The views expressed here are the author's own and do not represent positions of the
+*The views expressed here are the author’s own and do not represent positions of the
 CVF-V20 or its member governments.*
 
 In July 2025, African environment ministers meeting in Nairobi
@@ -30,7 +30,7 @@ change broadens rather than narrows the policy conversation. I want to push that
 one step further. The countries that need this comparison most are the more than seventy
 climate vulnerable economies of the Climate Vulnerable Forum and the V20, and they are
 currently the least equipped to run it on their own terms. For them, refusing to weigh
-SRM's risks against climate risks is not caution. It is a decision, and it has a ledger of
+SRM’s risks against climate risks is not caution. It is a decision, and it has a ledger of
 its own.
 
 ## The ledger is already unequal
@@ -66,7 +66,7 @@ SAI cooling in a 2.5&#176;C world by 2080, with 90% interval (Harding et al. 202
 ## The evidence cuts both ways, and it cuts through us
 
 Here is the uncomfortable part for both camps in this debate. The peer-reviewed evidence
-on SRM's regional effects concentrates both the largest projected benefits and the most
+on SRM’s regional effects concentrates both the largest projected benefits and the most
 serious projected harms in climate vulnerable countries.
 
 On the benefit side, climate econometric work by Harding and colleagues
@@ -150,7 +150,7 @@ outsource.
 
 The current international politics of SRM run in the opposite direction. The
 [AMCEN rejection](https://srm360.org/news-reaction/african-ministers-reject-srm/), the
-[EU Council's call for a deployment moratorium](https://www.ciel.org/solar-geoengineering-developments-spring-2026/)
+[EU Council’s call for a deployment moratorium](https://www.ciel.org/solar-geoengineering-developments-spring-2026/)
 and the collapse of successive resolutions at the UN Environment Assembly all reflect a
 reasonable instinct. Countries that did not cause this crisis do not want a Northern-built
 technology managed over their heads. I share that instinct. Nothing here is an argument for
@@ -168,6 +168,6 @@ against viability. It is a mandate for exactly the kind of structured, distribut
 honest, vulnerable-country-led comparison that risk-risk analysis, done to the three
 conditions above, is designed to deliver.
 
-The Climate Vulnerable Forum's member states did not choose to live on the steep part of
+The Climate Vulnerable Forum’s member states did not choose to live on the steep part of
 the damage function. They can still choose to hold the pen when the risks are weighed. The
 alternative is that the weighing happens anyway, elsewhere, about us and without us.

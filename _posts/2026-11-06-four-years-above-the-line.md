@@ -34,7 +34,7 @@ COP31 opens in Antalya on Monday against exactly this backdrop, and the early si
 
 In Antalya it would mean treating the four-year average as the headline it is, writing the overshoot plainly into the cover decision rather than softening it, and matching that honesty with delivery. Adaptation finance with a number and a pathway. Rapid-disbursement windows in the loss and damage fund, so that the next Nepal does not wait 52 days for an allocation and longer still for cash. Anticipatory finance keyed to forecasts, because an El Niño is the most forecastable large shock the climate system produces, and this one has been visible in the models since spring.
 
-The Pacific has given negotiators the clearest possible reading of where the system stands. Three months above 1.5&#176;C, four years above it on average, and the strongest El Niño signal ever measured in the region that sets the world's weather. The question for the next two weeks is whether the response moves at the speed of the water.
+The Pacific has given negotiators the clearest possible reading of where the system stands. Three months above 1.5&#176;C, four years above it on average, and the strongest El Niño signal ever measured in the region that sets the world’s weather. The question for the next two weeks is whether the response moves at the speed of the water.
 
 *The views in this post are mine alone and do not represent the positions of the Climate Vulnerable Forum, the V20 or their member governments.*
 
