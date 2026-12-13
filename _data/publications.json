@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T20:52:42+00:00",
+  "generated_at": "2026-12-13T08:11:10+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
-    "publications": 44,
+    "publications": 45,
     "under_review": 0,
     "first_author": 15,
     "citations": 738,
@@ -342,6 +342,51 @@
         "other",
         "other",
         "self",
+        "other"
+      ],
+      "open_access": true
+    },
+    {
+      "id": "srm-crop-suitability-west-africa",
+      "title": "Potential Impact of Solar Radiation Management on Crop Agro-Climatic Suitability in West Africa",
+      "authors": [
+        "Egbebiyi, T. S.",
+        "Arowolo, A. V.",
+        "Ajayi, V. O.",
+        "Okeyode, I. A.",
+        "Ogunjo, S. T.",
+        "Makinde, A. I.",
+        "Quagraine, K. A.",
+        "Folashade, M.",
+        "Lennard, C.",
+        "Klutse, N. A. B."
+      ],
+      "year": 2026,
+      "venue": "Earth's Future",
+      "type": "article",
+      "status": "published",
+      "doi": "10.1029/2025EF007413",
+      "topics": [
+        "Solar geoengineering",
+        "Agriculture",
+        "West Africa"
+      ],
+      "source": "manual",
+      "manual": true,
+      "url": "https://doi.org/10.1029/2025EF007413",
+      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2025EF007413",
+      "citations": 0,
+      "first_author": false,
+      "author_positions": [
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "self",
+        "other",
+        "other",
         "other"
       ],
       "open_access": true
