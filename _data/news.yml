@@ -1,13 +1,19 @@
-# Homepage "Recent news". Every date below is a full calendar date already
-# written in this repo. The include shows the five newest. Blog posts stay
-# on the blog, so this list is talks, media and papers only.
+# Homepage "Recent news". The include shows the five newest by date.
+# Blog posts stay on the blog. Press items are also listed in media.md.
+# Appointments that are not press coverage are listed here only.
 #
-# Sources, all in media.md:
-#   2026-12-03  line 32, SRM360, December 3, 2026
-#   2026-02-16  line 33, The Jolt, February 16, 2026
-#   2026-01-28  line 34, WePlanet, January 28, 2026
-#   2025-11-05  line 35, Graphic Online, November 5, 2025
-#   2025-10-23  line 36, Independent Newspaper Nigeria, October 23, 2025
+# Sources:
+#   2026-12-07  SRM360 Advisory Group, accepted 7 December 2026
+#   2026-12-03  media.md line 32, SRM360, December 3, 2026
+#   2026-02-16  media.md line 33, The Jolt, February 16, 2026
+#   2026-01-28  media.md line 34, WePlanet, January 28, 2026
+#   2025-11-05  media.md line 35, Graphic Online, November 5, 2025
+#   2025-10-23  media.md line 36, Independent Newspaper Nigeria, October 23, 2025
+
+- date: "2026-12-07"
+  text: >-
+    Joined the SRM360 Advisory Group, advising on evidence-based communication of solar radiation modification science
+  url: "https://srm360.org/advisory-group/"
 
 - date: "2026-12-03"
   text: >-
