@@ -37,6 +37,7 @@ His research covers climate extremes, stratospheric aerosol injection, and regio
 
 ## Public writing
 
+- [The Other Side of the Table: What African researchers heard from African journalists on solar radiation modification](https://www.climateresearchafrica.org/2026/12/11/the-other-side-of-the-table-what-african-researchers-heard-from-african-journalists-on-solar-radiation-modification/){:target="_blank"} — co-authored, African Climate Intervention Research Hub, December 11, 2026.
 - [As we breach 1.5 °C, we must replace temperature limits with clean-energy targets](https://www.nature.com/articles/d41586-026-00246-z){:target="_blank"} — Comment, *Nature*, 2026.
 - [Africa Must Lead the Governance of Solar Radiation Management](https://rdcu.be/eE8MH){:target="_blank"} — Comment, *Nature Climate Change*, 2025.
 - [The View From the Front Line]({{ '/blog/the-view-from-the-front-line/' | relative_url }}) — essay on this site. The essay says the views are the author’s own.
