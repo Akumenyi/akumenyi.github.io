@@ -29,6 +29,7 @@ His research covers climate extremes, stratospheric aerosol injection, and regio
 
 ## In the press / Interviews
 
+- [Green and Bold "Why climate intervention research needs Global South leadership" (with Andy Parker and Ping-Ping Narenpitak, host Veera Mitzner)](https://csuclimatehub.colostate.edu/climate-hub-initiatives/green-bold-podcast/why-climate-intervention-research-needs-global-south-leadership-with-andy-parker-dr-kwesi-quagraine-and-dr-ping-ping-narenpitak/){:target="_blank"} — CSU Climate Hub at Spur, December 15, 2026.
 - ["The Other Side of the Table: What African researchers heard from African journalists on solar radiation modification" (co-author, with Hugo De Lemos, Trisha Patel and Alacia Armstrong)](https://www.climateresearchafrica.org/2026/12/11/the-other-side-of-the-table-what-african-researchers-heard-from-african-journalists-on-solar-radiation-modification/){:target="_blank"} — African Climate Intervention Research Hub, December 11, 2026.
 - ["El Niño, Climate Change, and Solar Geoengineering" (panellist, with Jessica Wan and Theo Cox)](https://srm360.org/video/el-nino-climate-change-and-solar-geoengineering-2026/){:target="_blank"} — SRM360, December 3, 2026.
 - [The Jolt "A new guiding light for the energy transition" (host Sam Morgan)](https://foresightmedia.com/story/sjnnlRjS-aBr411Ym-f88aa){:target="_blank"} — FORESIGHT Climate & Energy, February 16, 2026.

@@ -3,13 +3,19 @@
 # Appointments that are not press coverage are listed here only.
 #
 # Sources:
+#   2026-12-15  media.md, CSU Climate Hub Green and Bold podcast, December 15, 2026
 #   2026-12-11  media.md, ACIRH, December 11, 2026
 #   2026-12-07  SRM360 Advisory Group, accepted 7 December 2026
-#   2026-12-03  media.md line 32, SRM360, December 3, 2026
-#   2026-02-16  media.md line 33, The Jolt, February 16, 2026
-#   2026-01-28  media.md line 34, WePlanet, January 28, 2026
-#   2025-11-05  media.md line 35, Graphic Online, November 5, 2025
-#   2025-10-23  media.md line 36, Independent Newspaper Nigeria, October 23, 2025
+#   2026-12-03  media.md line 34, SRM360, December 3, 2026
+#   2026-02-16  media.md only, line 35, The Jolt, February 16, 2026; removed from news.yml on 15 Dec 2026 at the owner's request.
+#   2026-01-28  media.md line 36, WePlanet, January 28, 2026
+#   2025-11-05  media.md line 37, Graphic Online, November 5, 2025
+#   2025-10-23  media.md line 38, Independent Newspaper Nigeria, October 23, 2025
+
+- date: "2026-12-15"
+  text: >-
+    Guest on the CSU Climate Hub’s Green and Bold podcast, “Why climate intervention research needs Global South leadership” (with Andy Parker and Ping-Ping Narenpitak)
+  url: "https://csuclimatehub.colostate.edu/climate-hub-initiatives/green-bold-podcast/why-climate-intervention-research-needs-global-south-leadership-with-andy-parker-dr-kwesi-quagraine-and-dr-ping-ping-narenpitak/"
 
 - date: "2026-12-11"
   text: >-
@@ -25,11 +31,6 @@
   text: >-
     Panellist on SRM360’s live discussion "El Niño, Climate Change, and Solar Geoengineering" (with Jessica Wan and Theo Cox)
   url: "https://srm360.org/video/el-nino-climate-change-and-solar-geoengineering-2026/"
-
-- date: "2026-02-16"
-  text: >-
-    The Jolt "A new guiding light for the energy transition" (host Sam Morgan), FORESIGHT Climate & Energy
-  url: "https://foresightmedia.com/story/sjnnlRjS-aBr411Ym-f88aa"
 
 - date: "2026-01-28"
   text: >-
