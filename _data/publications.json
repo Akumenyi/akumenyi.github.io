@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T20:03:43+00:00",
+  "generated_at": "2026-12-16T01:22:34+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 744,
+    "citations": 748,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -1226,7 +1226,7 @@
       "source": "manual",
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-024-00425-w",
-      "citations": 14,
+      "citations": 15,
       "openalex_id": "W4402355132",
       "first_author": false,
       "author_positions": [
@@ -1425,7 +1425,7 @@
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-021-00203-y",
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s41748-021-00203-y.pdf",
-      "citations": 129,
+      "citations": 132,
       "openalex_id": "W3128498258",
       "first_author": false,
       "author_positions": [
