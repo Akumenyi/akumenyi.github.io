@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T11:46:42+00:00",
+  "generated_at": "2026-12-18T11:27:46+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 750,
+    "citations": 751,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -942,7 +942,7 @@
         "Jack, C. D.",
         "Doumbia, M.",
         "Kouakou, Y. E.",
-        "Chersich, M.",
+        "Chersich, M. F.",
         "Cissé, G.",
         "Makhanya, S.",
         "Bobola, A.",
@@ -1538,7 +1538,7 @@
       "manual": true,
       "url": "https://doi.org/10.3390/cli8100111",
       "open_access_url": "https://www.mdpi.com/2225-1154/8/10/111/pdf?version=1601979457",
-      "citations": 73,
+      "citations": 74,
       "openalex_id": "W3092018319",
       "first_author": true,
       "author_positions": [
