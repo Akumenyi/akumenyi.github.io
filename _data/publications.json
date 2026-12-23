@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T13:14:58+00:00",
+  "generated_at": "2026-12-23T12:28:47+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 753,
+    "citations": 755,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -951,7 +951,7 @@
         "Aishatu, A.",
         "Vanga, A. F.",
         "Chikandiwa, A. T.",
-        "Waljee, A.",
+        "Waljee, A. K.",
         "Beukes, A.",
         "Steynor, A.",
         "Joubert, B.",
@@ -1005,7 +1005,7 @@
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s00484-025-02971-y.pdf",
       "type": "article",
       "status": "published",
-      "citations": 40,
+      "citations": 41,
       "openalex_id": "W4411920672",
       "topics": [
         "Climate Change and Health Impacts",
@@ -1425,7 +1425,7 @@
       "manual": true,
       "url": "https://doi.org/10.1007/s41748-021-00203-y",
       "open_access_url": "https://link.springer.com/content/pdf/10.1007/s41748-021-00203-y.pdf",
-      "citations": 135,
+      "citations": 136,
       "openalex_id": "W3128498258",
       "first_author": false,
       "author_positions": [
