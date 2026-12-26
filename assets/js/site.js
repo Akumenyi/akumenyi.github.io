@@ -152,20 +152,20 @@
     var items = Array.prototype.slice.call(list.querySelectorAll(".pub"));
     var search = controls.querySelector("[data-pub-search]");
     var yearSelect = controls.querySelector("[data-pub-year]");
+    var topicSelect = controls.querySelector("[data-pub-topic]");
     var sortSelect = controls.querySelector("[data-pub-sort]");
     var firstOnly = controls.querySelector('[data-pub-filter="first"]');
     var showReview = controls.querySelector('[data-pub-filter="review"]');
     var countEl = controls.querySelector("[data-pub-count]");
     var emptyEl = document.querySelector("[data-pub-empty]");
     var resetBtn = document.querySelector("[data-pub-reset]");
-    var topicBar = document.querySelector("[data-pub-topics]");
-    var activeTopic = "";
 
     controls.addEventListener("submit", function (e) { e.preventDefault(); });
 
     var apply = function () {
       var query = (search.value || "").trim().toLowerCase();
       var year = yearSelect.value;
+      var topic = topicSelect ? (topicSelect.value || "").toLowerCase() : "";
       var visible = 0;
 
       items.forEach(function (item) {
@@ -174,7 +174,7 @@
         if (ok && year && item.dataset.year !== year) ok = false;
         if (ok && firstOnly.checked && item.dataset.first !== "true") ok = false;
         if (ok && showReview && !showReview.checked && item.dataset.status === "under_review") ok = false;
-        if (ok && activeTopic && (item.dataset.topics || "").indexOf("|" + activeTopic + "|") === -1) ok = false;
+        if (ok && topic && (item.dataset.topics || "").indexOf("|" + topic + "|") === -1) ok = false;
         item.hidden = !ok;
         if (ok) visible++;
       });
@@ -199,8 +199,8 @@
       sorted.forEach(function (item) { list.appendChild(item); });
     };
 
-    [search, yearSelect, firstOnly, showReview].forEach(function (el) {
-      if (!el) return;                       // the review toggle is absent when nothing is under review
+    [search, yearSelect, topicSelect, firstOnly, showReview].forEach(function (el) {
+      if (!el) return;                       // topic/review controls are absent when the data has none
       el.addEventListener("input", apply);
       el.addEventListener("change", apply);
     });
@@ -210,28 +210,11 @@
       resetBtn.addEventListener("click", function () {
         search.value = "";
         yearSelect.value = "";
+        if (topicSelect) topicSelect.value = "";
         firstOnly.checked = false;
         if (showReview) showReview.checked = true;
         sortSelect.value = "year";
-        activeTopic = "";
-        if (topicBar) {
-          topicBar.querySelectorAll(".tag-pill").forEach(function (pill) {
-            pill.classList.toggle("is-active", pill.getAttribute("data-topic") === "");
-          });
-        }
         sort();
-        apply();
-      });
-    }
-
-    if (topicBar) {
-      topicBar.addEventListener("click", function (event) {
-        var button = event.target.closest(".tag-pill");
-        if (!button) return;
-        activeTopic = (button.getAttribute("data-topic") || "").toLowerCase();
-        topicBar.querySelectorAll(".tag-pill").forEach(function (pill) {
-          pill.classList.toggle("is-active", pill === button);
-        });
         apply();
       });
     }
