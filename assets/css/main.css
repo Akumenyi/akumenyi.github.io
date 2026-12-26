@@ -349,15 +349,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 /* -------------------------------------------------------- publications --- */
 
 .pub-controls {
-  display: grid; gap: .7rem; align-items: center; margin: 2.2rem 0 1.8rem;
-  grid-template-columns: minmax(220px, 1.6fr) auto auto minmax(230px, auto);
+  display: grid; gap: .7rem; align-items: center; margin: 2.2rem 0 1.2rem;
+  grid-template-columns: minmax(180px, 1.5fr) auto minmax(9.5rem, 12.5rem) auto minmax(210px, auto);
   padding: 1rem; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel);
 }
 .pub-controls input[type="search"], .pub-controls select {
   width: 100%; min-height: 2.75rem; padding: .62rem .9rem; border-radius: 10px; font: inherit; font-size: .93rem;
   background: var(--panel-2); border: 1px solid var(--line-control); color: var(--text);
 }
-.pub-controls select { cursor: pointer; }
+.pub-controls select { cursor: pointer; min-width: 0; }
+.pub-controls .control { min-width: 0; }
 .control-toggles { display: flex; flex-wrap: wrap; gap: .9rem; }
 .switch { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-size: .87rem; color: var(--text-dim); cursor: pointer; }
 .switch input {
@@ -418,7 +419,6 @@ button.chip { cursor: pointer; font-family: inherit; font-size: .8125rem; }
 button.chip:hover { color: var(--text); border-color: var(--accent); }
 .chip-cites { color: var(--text-dim); }
 .chip-oa { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 40%, transparent); }
-.pub-topic-bar { margin: 0 0 1.4rem; }
 .cite-panel {
   margin: .75rem 0 0; padding: .9rem 1rem;
   border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--panel);
@@ -572,9 +572,14 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
   .hero-inner { grid-template-columns: 1fr; }
   .hero-portrait { order: -1; max-width: 320px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .pub-controls { grid-template-columns: 1fr 1fr; }
+  .pub-controls { grid-template-columns: 1fr 1fr 1fr; }
   .control-search { grid-column: 1 / -1; }
   .control-toggles { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .pub-controls { grid-template-columns: 1fr 1fr; }
+  .control-search, .control-toggles, .control-sort { grid-column: 1 / -1; }
 }
 
 /* The brand slot now carries a logo lockup alongside seven nav items, which
@@ -618,7 +623,7 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 }
 
 @media print {
-  .site-header, .site-footer, .hero-field, .pub-controls, .theme-toggle, .nav-toggle, .pub-topic-bar, .cite-panel, .bio-actions { display: none !important; }
+  .site-header, .site-footer, .hero-field, .pub-controls, .theme-toggle, .nav-toggle, .cite-panel, .bio-actions { display: none !important; }
   body { background: #fff; color: #000; }
   .pub { break-inside: avoid; }
 }

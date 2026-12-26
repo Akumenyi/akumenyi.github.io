@@ -40,7 +40,21 @@ layout: default
       </select>
     </div>
 
-    <div class="control">
+    {%- if all_topics.size > 0 -%}
+    <div class="control control-topic">
+      <label class="sr-only" for="pub-topic">Topic</label>
+      <select id="pub-topic" data-pub-topic>
+        <option value="">All topics</option>
+        {%- for topic in all_topics -%}
+          {%- if topic != "" -%}
+          <option value="{{ topic | downcase | escape }}">{{ topic }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    </div>
+    {%- endif -%}
+
+    <div class="control control-sort">
       <label class="sr-only" for="pub-sort">Sort by</label>
       <select id="pub-sort" data-pub-sort>
         <option value="year">Newest first</option>
@@ -58,23 +72,6 @@ layout: default
 
     <p class="pub-count" data-pub-count aria-live="polite"></p>
   </form>
-
-  {%- if all_topics.size > 0 -%}
-  <div class="tag-bar pub-topic-bar" data-pub-topics role="group" aria-label="Filter by topic">
-    <button type="button" class="tag-pill is-active" data-topic="">All topics <span>{{ pubs.size }}</span></button>
-    {%- for topic in all_topics -%}
-      {%- if topic != "" -%}
-      {%- assign topic_count = 0 -%}
-      {%- for pub in pubs -%}
-        {%- if pub.topics contains topic -%}
-          {%- assign topic_count = topic_count | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-      <button type="button" class="tag-pill" data-topic="{{ topic | downcase | escape }}">{{ topic }} <span>{{ topic_count }}</span></button>
-      {%- endif -%}
-    {%- endfor -%}
-  </div>
-  {%- endif -%}
 
   <div class="pub-list" data-pub-list>
     {%- for pub in pubs -%}
