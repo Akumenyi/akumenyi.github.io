@@ -112,6 +112,7 @@ exclude:
   - scripts
   - vendor
   - .github
+  - _data/media_candidates.yml
 
 defaults:
   - scope: {path: ""}

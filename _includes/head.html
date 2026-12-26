@@ -60,3 +60,6 @@
 </script>
 
 {% include jsonld.html %}
+{%- if page.layout == "publications" -%}
+{% include scholar-meta.html %}
+{%- endif -%}

@@ -1,0 +1,23 @@
+{%- assign bulletin_data = site.data.bulletins -%}
+{%- assign bulletins = bulletin_data.bulletins | default: bulletin_data -%}
+{%- assign source = bulletin_data.source | default: "https://cvfv20.org/sciencebulletins/" -%}
+{%- assign months = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- if bulletins and bulletins.size > 0 -%}
+<ul class="news-list bulletin-list">
+  {%- for item in bulletins limit: 3 -%}
+  {%- assign parts = item.date | split: "-" -%}
+  {%- assign day = parts[2] | plus: 0 -%}
+  {%- assign month_i = parts[1] | minus: 1 -%}
+  <li class="news-item">
+    <time class="news-date" datetime="{{ item.date }}">{{ day }} {{ months[month_i] }} {{ parts[0] }}</time>
+    <p class="news-text">
+      <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+      <span class="bulletin-label">{{ item.label | default: "CVF-V20 Science Bulletins" }}</span>
+    </p>
+  </li>
+  {%- endfor -%}
+</ul>
+<p class="news-more"><a class="card-link" href="{{ source }}" target="_blank" rel="noopener">View all Science Bulletins {% include icon.html name="arrow" %}</a></p>
+{%- else -%}
+<p><a href="{{ source }}" target="_blank" rel="noopener">View all Science Bulletins</a></p>
+{%- endif -%}

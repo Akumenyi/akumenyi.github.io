@@ -158,6 +158,8 @@
     var countEl = controls.querySelector("[data-pub-count]");
     var emptyEl = document.querySelector("[data-pub-empty]");
     var resetBtn = document.querySelector("[data-pub-reset]");
+    var topicBar = document.querySelector("[data-pub-topics]");
+    var activeTopic = "";
 
     controls.addEventListener("submit", function (e) { e.preventDefault(); });
 
@@ -172,6 +174,7 @@
         if (ok && year && item.dataset.year !== year) ok = false;
         if (ok && firstOnly.checked && item.dataset.first !== "true") ok = false;
         if (ok && showReview && !showReview.checked && item.dataset.status === "under_review") ok = false;
+        if (ok && activeTopic && (item.dataset.topics || "").indexOf("|" + activeTopic + "|") === -1) ok = false;
         item.hidden = !ok;
         if (ok) visible++;
       });
@@ -210,11 +213,155 @@
         firstOnly.checked = false;
         if (showReview) showReview.checked = true;
         sortSelect.value = "year";
+        activeTopic = "";
+        if (topicBar) {
+          topicBar.querySelectorAll(".tag-pill").forEach(function (pill) {
+            pill.classList.toggle("is-active", pill.getAttribute("data-topic") === "");
+          });
+        }
         sort();
+        apply();
+      });
+    }
+
+    if (topicBar) {
+      topicBar.addEventListener("click", function (event) {
+        var button = event.target.closest(".tag-pill");
+        if (!button) return;
+        activeTopic = (button.getAttribute("data-topic") || "").toLowerCase();
+        topicBar.querySelectorAll(".tag-pill").forEach(function (pill) {
+          pill.classList.toggle("is-active", pill === button);
+        });
         apply();
       });
     }
 
     apply();
   }
+
+  /* ---------------------------------------------------------- copy / cite --- */
+
+  function copyText(text, button) {
+    var done = function () {
+      if (!button) return;
+      var previous = button.getAttribute("data-label") || button.textContent;
+      button.setAttribute("data-label", previous);
+      button.textContent = "Copied";
+      window.setTimeout(function () { button.textContent = previous; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
+  document.querySelectorAll("[data-copy-bio]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var target = document.getElementById(button.getAttribute("data-copy-bio"));
+      if (target) copyText(target.textContent.trim(), button);
+    });
+  });
+
+  function bibEscape(value) {
+    return String(value || "").replace(/[{}]/g, "");
+  }
+
+  function namedAuthors(authors) {
+    return (authors || []).filter(function (name) {
+      return name && name !== "…" && name !== "et al.";
+    });
+  }
+
+  function bibtexFor(pub) {
+    var typeMap = { article: "article", comment: "article", preprint: "misc", report: "techreport" };
+    var kind = typeMap[pub.type] || "misc";
+    var key = String(pub.id || "item").replace(/[^A-Za-z0-9]+/g, "");
+    var authors = namedAuthors(pub.authors).join(" and ");
+    var lines = ["@" + kind + "{" + key + ","];
+    if (authors) lines.push("  author = {" + bibEscape(authors) + "},");
+    if (pub.title) lines.push("  title = {" + bibEscape(pub.title) + "},");
+    if (pub.venue) {
+      var field = kind === "article" ? "journal" : (kind === "techreport" ? "institution" : "howpublished");
+      lines.push("  " + field + " = {" + bibEscape(pub.venue) + "},");
+    }
+    if (pub.year) lines.push("  year = {" + pub.year + "},");
+    if (pub.doi) lines.push("  doi = {" + bibEscape(pub.doi) + "},");
+    if (pub.url) lines.push("  url = {" + bibEscape(pub.url) + "},");
+    lines.push("}");
+    return lines.join("\n");
+  }
+
+  function plainCite(pub) {
+    var authors = namedAuthors(pub.authors).join(", ");
+    var parts = [];
+    if (authors) parts.push(authors);
+    if (pub.year) parts.push("(" + pub.year + ")");
+    if (pub.title) parts.push(pub.title + ".");
+    if (pub.venue) parts.push(pub.venue + ".");
+    if (pub.doi) parts.push("https://doi.org/" + pub.doi);
+    else if (pub.url) parts.push(pub.url);
+    return parts.join(" ");
+  }
+
+  function citationFor(pub) {
+    if (!pub.doi || !pub.venue) return plainCite(pub) + "\n\n" + bibtexFor(pub);
+    return bibtexFor(pub);
+  }
+
+  document.querySelectorAll(".pub").forEach(function (item) {
+    var citeBtn = item.querySelector("[data-pub-cite]");
+    var panel = item.querySelector("[data-cite-panel]");
+    var textEl = item.querySelector("[data-cite-text]");
+    var copyBtn = item.querySelector("[data-cite-copy]");
+    var downloadBtn = item.querySelector("[data-cite-download]");
+    var recordEl = item.querySelector("[data-pub-record]");
+    if (!citeBtn || !panel || !textEl || !recordEl) return;
+
+    var pub;
+    try { pub = JSON.parse(recordEl.textContent); } catch (e) { return; }
+    var citation = citationFor(pub);
+    var bib = bibtexFor(pub);
+
+    citeBtn.addEventListener("click", function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      if (open) {
+        textEl.textContent = citation;
+        copyText(citation, citeBtn);
+      }
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () { copyText(citation, copyBtn); });
+    }
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        var blob = new Blob([bib + "\n"], { type: "application/x-bibtex" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = (pub.id || "citation") + ".bib";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    }
+  });
 })();

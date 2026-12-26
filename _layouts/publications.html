@@ -4,7 +4,13 @@ layout: default
 {%- assign data = site.data.publications -%}
 {%- assign pubs = data.publications -%}
 {%- assign years = pubs | map: "year" | uniq | sort | reverse -%}
-{%- assign all_topics = pubs | map: "topics" -%}
+{%- assign topic_blob = "" -%}
+{%- for pub in pubs -%}
+  {%- for topic in pub.topics -%}
+    {%- assign topic_blob = topic_blob | append: topic | append: "|||" -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign all_topics = topic_blob | split: "|||" | uniq | sort -%}
 
 <div class="page-head page-head-tight">
   {% include stripes-backdrop.html country=page.stripes %}
@@ -52,6 +58,23 @@ layout: default
 
     <p class="pub-count" data-pub-count aria-live="polite"></p>
   </form>
+
+  {%- if all_topics.size > 0 -%}
+  <div class="tag-bar pub-topic-bar" data-pub-topics role="group" aria-label="Filter by topic">
+    <button type="button" class="tag-pill is-active" data-topic="">All topics <span>{{ pubs.size }}</span></button>
+    {%- for topic in all_topics -%}
+      {%- if topic != "" -%}
+      {%- assign topic_count = 0 -%}
+      {%- for pub in pubs -%}
+        {%- if pub.topics contains topic -%}
+          {%- assign topic_count = topic_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <button type="button" class="tag-pill" data-topic="{{ topic | downcase | escape }}">{{ topic }} <span>{{ topic_count }}</span></button>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
 
   <div class="pub-list" data-pub-list>
     {%- for pub in pubs -%}

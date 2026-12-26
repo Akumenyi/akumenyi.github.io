@@ -1,0 +1,56 @@
+{%- assign talks = site.data.talks | sort: "date" | reverse -%}
+{%- assign months = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- assign upcoming = talks | where: "upcoming", true -%}
+
+{%- if upcoming and upcoming.size > 0 -%}
+<h3>Upcoming</h3>
+<ul class="news-list talk-list">
+  {%- for item in upcoming -%}
+  {%- assign parts = item.date | split: "-" -%}
+  <li class="news-item">
+    {%- if parts.size == 3 -%}
+      {%- assign day = parts[2] | plus: 0 -%}
+      {%- assign month_i = parts[1] | minus: 1 -%}
+      <time class="news-date" datetime="{{ item.date }}">{{ day }} {{ months[month_i] }} {{ parts[0] }}</time>
+    {%- else -%}
+      <time class="news-date" datetime="{{ item.date }}">{{ item.date }}</time>
+    {%- endif -%}
+    <p class="news-text">
+      {%- if item.url -%}
+      <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+      {%- else -%}
+      {{ item.title }}
+      {%- endif -%}
+      <span class="talk-meta">{{ item.kind }} · {{ item.event }}{% if item.place %} · {{ item.place }}{% endif %}</span>
+    </p>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}
+
+{%- if talks and talks.size > 0 -%}
+<ul class="news-list talk-list">
+  {%- for item in talks -%}
+  {%- unless item.upcoming -%}
+  {%- assign parts = item.date | split: "-" -%}
+  <li class="news-item">
+    {%- if parts.size == 3 -%}
+      {%- assign day = parts[2] | plus: 0 -%}
+      {%- assign month_i = parts[1] | minus: 1 -%}
+      <time class="news-date" datetime="{{ item.date }}">{{ day }} {{ months[month_i] }} {{ parts[0] }}</time>
+    {%- else -%}
+      <time class="news-date" datetime="{{ item.date }}">{{ item.date }}</time>
+    {%- endif -%}
+    <p class="news-text">
+      {%- if item.url -%}
+      <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+      {%- else -%}
+      {{ item.title }}
+      {%- endif -%}
+      <span class="talk-meta">{{ item.kind }} · {{ item.event }}{% if item.place %} · {{ item.place }}{% endif %}</span>
+    </p>
+  </li>
+  {%- endunless -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

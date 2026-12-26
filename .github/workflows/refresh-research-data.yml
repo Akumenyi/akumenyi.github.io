@@ -74,6 +74,18 @@ jobs:
         # left on its previous file and named in the data file.
         run: python scripts/update_ghana_stripes.py
 
+      - name: Refresh CVF-V20 Science Bulletins
+        # Fail-safe: an unreachable page or a markup change leaves the
+        # committed _data/bulletins.yml in place and does not fail the job.
+        continue-on-error: true
+        run: python scripts/update_bulletins.py
+
+      - name: Watch for new media mentions
+        # Staging only. New Google News hits are appended to
+        # _data/media_candidates.yml for manual review and are never published.
+        continue-on-error: true
+        run: python scripts/watch_media_mentions.py
+
       - name: Surface sync warnings
         # The fetchers deliberately never fail the build -- a bad network day
         # must not wipe the site. That makes a partial failure easy to miss, so
@@ -101,5 +113,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _data assets/img/stripes
-          git commit -m "chore(data): refresh publications, LinkedIn activity and warming stripes"
+          git commit -m "chore(data): refresh publications, LinkedIn activity, warming stripes, bulletins and media candidates"
           git push

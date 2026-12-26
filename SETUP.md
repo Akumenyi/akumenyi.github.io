@@ -235,6 +235,8 @@ pip install -r scripts/requirements.txt
 python scripts/update_publications.py            # hits OpenAlex
 python scripts/update_publications.py --offline  # rebuild from local files only
 python scripts/update_linkedin.py --feed-url "https://…"
+python scripts/update_bulletins.py
+python scripts/watch_media_mentions.py
 ```
 
 Both scripts leave the JSON untouched when nothing substantive changed, so they do not
@@ -247,6 +249,11 @@ generate empty commits.
 | Path | What it is |
 |---|---|
 | `_config.yml` | Site identity, navigation, profile links, the name-disambiguation text |
+| `_data/bios.yml` | Press-kit biographies rendered on `/media/` |
+| `_data/roles.yml` | Roles and service rendered on `/media/` |
+| `_data/talks.yml` | Talks and speaking rendered on `/media/` |
+| `_data/bulletins.yml` | Three newest CVF-V20 Science Bulletins; refreshed daily |
+| `_data/media_candidates.yml` | Staging queue for unreviewed media mentions. Not published |
 | `_data/publications_manual.yml` | **Curated publication record — edit this one** |
 | `_data/publications.json` | Generated. Do not edit; the workflow overwrites it |
 | `_data/linkedin_manual.yml` | Pinned LinkedIn posts |

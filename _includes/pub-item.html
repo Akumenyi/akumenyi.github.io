@@ -1,11 +1,12 @@
 {%- assign pub = include.pub -%}
 {%- assign topic_string = pub.topics | join: " " -%}
+{%- capture topic_keys -%}{%- for topic in pub.topics -%}|{{ topic | downcase }}{%- endfor -%}|{%- endcapture -%}
 <article class="pub"
          data-year="{{ pub.year }}"
          data-status="{{ pub.status }}"
          data-first="{{ pub.first_author }}"
          data-citations="{{ pub.citations | default: 0 }}"
-         data-topics="{{ topic_string | downcase | escape }}"
+         data-topics="{{ topic_keys | strip | escape }}"
          data-search="{{ pub.title | append: ' ' | append: pub.venue | append: ' ' | append: topic_string | append: ' ' | append: pub.authors | join: ' ' | downcase | escape }}">
   <div class="pub-year" aria-hidden="true">{{ pub.year }}</div>
   <div class="pub-body">
@@ -54,6 +55,15 @@
       {%- if pub.citations and pub.citations > 0 -%}
         <span class="chip chip-cites">{% include icon.html name="quote" %} {{ pub.citations }} citation{% if pub.citations != 1 %}s{% endif %}</span>
       {%- endif -%}
+      <button type="button" class="chip" data-pub-cite>Cite</button>
     </p>
+    <div class="cite-panel" data-cite-panel hidden>
+      <pre class="cite-bib" data-cite-text></pre>
+      <p class="cite-actions">
+        <button type="button" class="chip" data-cite-copy>Copy</button>
+        <button type="button" class="chip" data-cite-download>Download .bib</button>
+      </p>
+    </div>
+    <script type="application/json" data-pub-record>{{ pub | jsonify }}</script>
   </div>
 </article>

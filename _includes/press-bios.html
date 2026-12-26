@@ -1,0 +1,22 @@
+{%- assign bios = site.data.bios -%}
+{%- if bios -%}
+<div class="press-kit">
+  {%- assign bio_keys = "short,medium,long" | split: "," -%}
+  {%- assign bio_labels = "Short biography, about 50 words|Medium biography, about 100 words|Long biography" | split: "|" -%}
+  {%- for key in bio_keys -%}
+    {%- assign bio_text = bios[key] | strip -%}
+    {%- if bio_text != "" -%}
+    <section class="bio-block" aria-labelledby="bio-{{ key }}-label">
+      <div class="bio-block-head">
+        <h3 id="bio-{{ key }}-label">{{ bio_labels[forloop.index0] }}</h3>
+        <div class="bio-actions">
+          <button type="button" class="chip" data-copy-bio="bio-{{ key }}-text">Copy</button>
+          <a class="chip" href="{{ '/assets/press/bio-' | append: key | append: '.txt' | relative_url }}" download>Download .txt</a>
+        </div>
+      </div>
+      <p id="bio-{{ key }}-text" class="bio-text">{{ bio_text }}</p>
+    </section>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}

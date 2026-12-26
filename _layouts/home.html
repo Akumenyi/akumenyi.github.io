@@ -183,8 +183,11 @@ layout: default
       {% include icon.html name="scholar" %}
       This list refreshes itself daily from ORCID-matched records and Google&nbsp;Scholar.
     </p>
+    <div class="home-bulletins">
+      <h3>CVF-V20 Science Bulletins</h3>
+      {% include bulletins-list.html %}
+    </div>
     <div class="section-links">
-      <a class="btn btn-ghost" href="https://cvfv20.org/sciencebulletins/" target="_blank" rel="noopener">Science Bulletins {% include icon.html name="arrow" %}</a>
       <a class="btn btn-ghost" href="{{ '/projects/' | relative_url }}">Projects &amp; Grants {% include icon.html name="arrow" %}</a>
     </div>
   </div>
