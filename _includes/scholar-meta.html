@@ -1,0 +1,18 @@
+{%- comment -%}
+  Google Scholar citation tags for the publications list. Under-review
+  manuscripts are omitted. PDF URLs are emitted only when the record has one.
+{%- endcomment -%}
+{%- assign pubs = site.data.publications.publications -%}
+{%- for pub in pubs -%}
+  {%- unless pub.status == "under_review" -%}
+  <meta name="citation_title" content="{{ pub.title | escape }}">
+  {%- for author in pub.authors -%}
+    {%- unless author == "…" or author == "et al." -%}
+    <meta name="citation_author" content="{{ author | escape }}">
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- if pub.year -%}<meta name="citation_publication_date" content="{{ pub.year }}">{%- endif -%}
+  {%- if pub.doi -%}<meta name="citation_doi" content="{{ pub.doi | escape }}">{%- endif -%}
+  {%- if pub.open_access_url -%}<meta name="citation_pdf_url" content="{{ pub.open_access_url | escape }}">{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}

@@ -4,7 +4,7 @@ title: "Media"
 permalink: /media/
 stripes: ghana
 eyebrow: "Press"
-lede: "A short biography, a press headshot, public writing, and selected coverage."
+lede: "Press biographies, a headshot, roles, talks, public writing, and selected coverage."
 description: "Media information for Kwesi A. Quagraine, PhD, Chief Scientist of CVF-V20 and Visiting Scientist at NSF NCAR."
 ---
 
@@ -15,17 +15,21 @@ description: "Media information for Kwesi A. Quagraine, PhD, Chief Scientist of 
   </figcaption>
 </figure>
 
-## Biography
+## Press kit
 
-Kwesi A. Quagraine, PhD, is Chief Scientist of the Climate Vulnerable Forum and V20 Finance Ministers, a coalition of 77 countries and about 1.9 billion people on the front line of climate change. He is a Visiting Scientist at the NSF National Center for Atmospheric Research in Boulder, Colorado (2026 – present), and was a Postdoctoral Fellow at NCAR (2023 – 2026).
+{% include press-bios.html %}
 
-His research covers climate extremes, stratospheric aerosol injection, and regional climate modelling. He completed a PhD in the Climate Systems Analysis Group at the University of Cape Town, advised by Prof. Bruce Hewitson, Dr Chris Jack and Dr Chris Lennard. He is an [ISIE Fellow](https://isieglobal.org/teams/dr-kwesi-akumenyi-quagraine/){:target="_blank"} and a member of [AGU](https://www.agu.org/){:target="_blank"}.
+## Roles & service
 
-[More updates on LinkedIn](https://www.linkedin.com/in/kwesiquagraine/){:target="_blank"}.
+{% include roles.html %}
+
+## Talks & speaking
+
+{% include talks.html %}
 
 ## Science Bulletins
 
-- [Science Bulletins](https://cvfv20.org/sciencebulletins/){:target="_blank"} — CVFV20.Org.
+{% include bulletins-list.html %}
 
 ## In the press / Interviews
 
@@ -46,7 +50,9 @@ His research covers climate extremes, stratospheric aerosol injection, and regio
 
 ## Contact
 
-For speaking and other enquiries, email [{{ site.email }}](mailto:{{ site.email }}).
+For speaking and media enquiries, email [{{ site.email }}](mailto:{{ site.email }}).
+
+For other enquiries, email [{{ site.email }}](mailto:{{ site.email }}).
 
 ORCID [0000-0002-7887-6040](https://orcid.org/{{ site.profile.orcid }}){:target="_blank"}.
 [Curriculum vitae (PDF)]({{ site.profile.cv | relative_url }}){:target="_blank"}.

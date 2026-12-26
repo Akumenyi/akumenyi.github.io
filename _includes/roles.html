@@ -1,0 +1,49 @@
+{%- assign roles = site.data.roles -%}
+{%- if roles -%}
+<div class="roles-block">
+  {%- if roles.current -%}
+  <h3>Current roles</h3>
+  <ul class="entry-list">
+    {%- for item in roles.current -%}
+    <li class="entry">
+      <span class="entry-when">{{ item.when }}</span>
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.org }}</p>
+      </div>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  {%- if roles.advisory -%}
+  <h3>Advisory and expert roles</h3>
+  <ul class="entry-list">
+    {%- for item in roles.advisory -%}
+    <li class="entry">
+      <span class="entry-when">{{ item.when | default: "—" }}</span>
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.org }}{% if item.detail %}. {{ item.detail }}{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  {%- if roles.fellowships -%}
+  <h3>Fellowships and memberships</h3>
+  <ul class="entry-list">
+    {%- for item in roles.fellowships -%}
+    <li class="entry">
+      <span class="entry-when">{{ item.when | default: "—" }}</span>
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.org }}</p>
+      </div>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</div>
+{%- endif -%}

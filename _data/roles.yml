@@ -1,0 +1,50 @@
+# Current roles, advisory service, and fellowships.
+# Verified against the site pages, Quagraine_CV_261126.pdf, and
+# https://cvfv20.org/secretariat/.
+
+current:
+  - title: Chief Scientist
+    org: Climate Vulnerable Forum and V20 (CVF-V20)
+    when: "2026 – present"
+  - title: Visiting Scientist
+    org: NSF National Center for Atmospheric Research (NSF NCAR)
+    when: "2026 – present"
+
+advisory:
+  - title: Advisory Group
+    org: SRM360
+    when: "December 2026 – present"
+    detail: Advising on evidence-based communication of solar radiation modification science.
+  - title: Expert Reviewer
+    org: Intergovernmental Panel on Climate Change (IPCC)
+    detail: Assessment report review processes.
+  - title: Ghana National Adaptation Project
+    org: UNEP / Green Climate Fund
+    when: "2022 – 2023"
+    detail: Enhancing multi-sector planning and capacity for effective adaptation in Ghana.
+  - title: User Interface Project
+    org: World Meteorological Organization
+    when: "2022"
+    detail: Developing a User Interface Platform for worldwide use in climate services.
+  - title: Urban climate projections
+    org: ICLEI – Local Governments for Sustainability
+    when: "2020 – 2023"
+    detail: Development of climate change projections for Bo City, Sierra Leone and Cape Coast, Ghana.
+  - title: Advisory work
+    org: The World Academy of Sciences (TWAS)
+    detail: Advisory work alongside the Degrees Modelling Fund partnership with TWAS.
+
+fellowships:
+  - title: Fellow
+    org: Institute of STEM Innovation and Excellence (ISIE)
+  - title: Member
+    org: American Geophysical Union (AGU)
+  - title: Postdoctoral Fellow
+    org: National Center for Atmospheric Research (NCAR)
+    when: "2023 – 2026"
+  - title: Newton Research Fellow
+    org: Climatic Research Unit, University of East Anglia
+    when: "2017"
+  - title: NRF SARChI Scholarship in Climate Change
+    org: South Africa
+    when: "2016 – 2023"
