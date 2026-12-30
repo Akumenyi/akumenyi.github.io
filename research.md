@@ -24,8 +24,7 @@ average, the fourth highest on record in ERA5. Even so, the year brought devasta
 extremes, several of them in regions already stressed by prolonged drought.
 
 I am now contributing to the BAMS *State of the Climate* 2026 report on land temperature extremes and
-extreme precipitation, and leading the CVF-V20 State of the Climate report, both using ERA5 and
-JRA-3Q.
+extreme precipitation, and leading the CVF-V20 State of the Climate report.
 
 ## Governance of solar radiation modification and Global South leadership
 {: #srm-governance}
@@ -41,7 +40,7 @@ which asked why climate intervention research needs Global South leadership.
 ## Temperature stabilisation, overshoot and recent record warmth
 {: #overshoot}
 
-With CESM2 and related ensembles, I am looking at how hot-season extremes respond when global
+I am also examining how hot-season extremes respond when global
 temperature is held steady or brought back down after overshoot. A related question is how often
 individual months now climb above 2 °C, and how much of recent record warmth comes from human-caused
 warming and how much from ENSO and other natural variability.
@@ -135,11 +134,3 @@ observed precipitation responses, but fail to produce a statistically strong sig
 drought pattern, when El Niño co-occurs with a positive Antarctic Oscillation in summer.
 
 <img src="{{ '/assets/img/climate-banner.jpg' | relative_url }}" alt="A newspaper with the headline Climate lying in shallow water among grass" width="1600" height="511" loading="lazy" decoding="async">
-
-## Methods and tools
-
-Across all of it, I use CESM2 and CESM2 with regional refinement (variable-resolution CESM), the
-ARISE-SAI and GLENS ensembles, CMIP5 and CMIP6, CORDEX regional simulations, and the ERA5, JRA-3Q and
-MERRA-2 reanalyses, together with extreme-value methods and ETCCDI indices, self-organising maps for
-circulation typing, and a lot of Python. I also contribute to the CORDEX-CORE2 work on compound
-events, including the Africa section. Code lives on [GitHub](https://github.com/Akumenyi){:target="_blank"}.
