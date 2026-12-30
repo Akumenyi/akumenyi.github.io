@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T13:43:34+00:00",
+  "generated_at": "2026-12-30T12:57:38+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 758,
+    "citations": 760,
     "h_index": 13,
     "i10_index": 15,
     "since_year": 2013,
@@ -1538,7 +1538,7 @@
       "manual": true,
       "url": "https://doi.org/10.3390/cli8100111",
       "open_access_url": "https://www.mdpi.com/2225-1154/8/10/111/pdf?version=1601979457",
-      "citations": 74,
+      "citations": 75,
       "openalex_id": "W3092018319",
       "first_author": true,
       "author_positions": [
@@ -1655,7 +1655,7 @@
       "manual": true,
       "url": "https://doi.org/10.1088/1748-9326/aab37b",
       "open_access_url": "https://iopscience.iop.org/article/10.1088/1748-9326/aab37b/pdf",
-      "citations": 134,
+      "citations": 135,
       "openalex_id": "W2791529021",
       "first_author": false,
       "author_positions": [
