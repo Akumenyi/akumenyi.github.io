@@ -4,7 +4,7 @@ title: "Research"
 permalink: /research/
 stripes: bangladesh
 eyebrow: "What I work on"
-lede: "Climate intervention and climate extremes, temperature stabilisation and overshoot, regional modelling and impacts, annual climate monitoring, tropical meteorology, monsoon dynamics, and the data-analytic machinery that holds it together."
+lede: "Leading climate monitoring for climate-vulnerable countries and Global South voices on solar radiation modification, with research spanning overshoot, subtropical highs, climate intervention and extremes, regional modelling, the West African monsoon, and co-behaving climate processes."
 description: "Research by Kwesi A. Quagraine: stratospheric aerosol injection and climate extremes, temperature stabilisation and overshoot, regional CESM refinement, subtropical highs, co-behaviour, annual climate monitoring, and the West African monsoon."
 ---
 
