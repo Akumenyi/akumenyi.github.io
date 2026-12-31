@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-30T12:57:38+00:00",
+  "generated_at": "2026-12-31T13:16:30+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
     "publications": 45,
     "under_review": 0,
     "first_author": 15,
-    "citations": 760,
+    "citations": 761,
     "h_index": 13,
-    "i10_index": 15,
+    "i10_index": 16,
     "since_year": 2013,
     "citation_source": "OpenAlex"
   },
@@ -685,7 +685,7 @@
       "source": "manual",
       "manual": true,
       "url": "https://doi.org/10.1088/2752-5295/adee3c",
-      "citations": 9,
+      "citations": 10,
       "openalex_id": "W4412183724",
       "first_author": true,
       "author_positions": [
