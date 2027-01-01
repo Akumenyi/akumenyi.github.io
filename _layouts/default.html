@@ -9,5 +9,9 @@
   </main>
   {% include footer.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% if jekyll.environment == "production" %}
+  <script data-goatcounter="https://kquagraine.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
 </body>
 </html>
