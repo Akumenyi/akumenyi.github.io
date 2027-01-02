@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T13:48:10+00:00",
+  "generated_at": "2027-01-02T12:25:30+00:00",
   "orcid": "0000-0002-7887-6040",
   "scholar_id": "hoI1ZjkAAAAJ",
   "metrics": {
-    "publications": 45,
+    "publications": 47,
     "under_review": 0,
-    "first_author": 15,
-    "citations": 763,
+    "first_author": 16,
+    "citations": 764,
     "h_index": 13,
     "i10_index": 16,
     "since_year": 2013,
@@ -14,6 +14,57 @@
   },
   "warnings": [],
   "publications": [
+    {
+      "id": "evaluating-co-occurring-atmospheric-features-and-their-contr",
+      "title": "Evaluating Co-occurring Atmospheric Features and Their Contributions to Precipitation and Extremes in High-Resolution Climate Models",
+      "authors": [
+        "Tsai, W.",
+        "Duan, S. Q.",
+        "O'Brien, T. A.",
+        "Zhou, Y.",
+        "Quagraine, K. A.",
+        "Catto, J. L.",
+        "Wang, H.",
+        "Ullrich, P. A.",
+        "Leung, L. R.",
+        "Taraphdar, S.",
+        "Boos, W. R.",
+        "Ahmed, F.",
+        "Neelin, J. D."
+      ],
+      "year": 2027,
+      "venue": "ESS Open Archive",
+      "doi": "10.22541/essoar.15015389/v1",
+      "url": "https://doi.org/10.22541/essoar.15015389/v1",
+      "type": "preprint",
+      "status": "published",
+      "citations": 0,
+      "openalex_id": "W7255693486",
+      "topics": [
+        "Climate variability and models",
+        "Meteorological Phenomena and Simulations",
+        "Atmospheric aerosols and clouds"
+      ],
+      "source": "openalex",
+      "manual": false,
+      "first_author": false,
+      "author_positions": [
+        "other",
+        "other",
+        "other",
+        "other",
+        "self",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "open_access": true
+    },
     {
       "id": "south-indian-ocean-high-index",
       "title": "An Index to Characterize the South Indian Ocean High-Pressure System and its Variability",
@@ -118,6 +169,33 @@
       ],
       "open_access": true,
       "url": "https://doi.org/10.1007/s11207-025-02588-9"
+    },
+    {
+      "id": "code-for-exposure-to-heat-and-drought-persists-in-africa-for",
+      "title": "Code for \"Exposure to heat and drought persists in Africa for decades after a temperature overshoot\"",
+      "authors": [
+        "Quagraine, K. A."
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "10.5281/zenodo.25217426",
+      "url": "https://doi.org/10.5281/zenodo.25217426",
+      "type": "article",
+      "status": "published",
+      "citations": 0,
+      "openalex_id": "W7255603012",
+      "topics": [
+        "Climate variability and models",
+        "Climate Change and Environmental Impact",
+        "Climate Change and Health Impacts"
+      ],
+      "source": "openalex",
+      "manual": false,
+      "first_author": true,
+      "author_positions": [
+        "self"
+      ],
+      "open_access": true
     },
     {
       "id": "earth-system-predictability",
@@ -1538,7 +1616,7 @@
       "manual": true,
       "url": "https://doi.org/10.3390/cli8100111",
       "open_access_url": "https://www.mdpi.com/2225-1154/8/10/111/pdf?version=1601979457",
-      "citations": 75,
+      "citations": 76,
       "openalex_id": "W3092018319",
       "first_author": true,
       "author_positions": [
